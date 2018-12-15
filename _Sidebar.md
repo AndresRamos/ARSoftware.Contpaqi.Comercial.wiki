@@ -5,3 +5,4 @@
 * [Terminar SDK](https://github.com/AndresRamos/Contpaqi/wiki/Terminar-SDK)
 * Empresas
   * [Buscar Empresas](https://github.com/AndresRamos/Contpaqi/wiki/Buscar-Empresas)
+  * [Abrir Y Cerrar Empresa](https://github.com/AndresRamos/Contpaqi/wiki/Abrir-Y-Cerrar-Empresa)
