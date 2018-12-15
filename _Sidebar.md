@@ -4,4 +4,4 @@
 * [Iniciar SDK](https://github.com/AndresRamos/Contpaqi/wiki/Iniciar-SDK)
 * [Terminar SDK](https://github.com/AndresRamos/Contpaqi/wiki/Terminar-SDK)
 * Empresas
-* * [Buscar Empresas](https://github.com/AndresRamos/Contpaqi/wiki/Buscar-Empresas)
+  * [Buscar Empresas](https://github.com/AndresRamos/Contpaqi/wiki/Buscar-Empresas)
