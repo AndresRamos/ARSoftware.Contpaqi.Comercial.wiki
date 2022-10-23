@@ -78,6 +78,22 @@ Podrás encontrar el listado de las estructuras disponibles en el manual del SDK
 # Proyecto NuGet
 Declarar todas las funciones y clases disponibles en el SDK puede ser una tarea compleja. Hay la posibilidad de equivocarse en la declaración de los nombres de las funciones o de equivocarse en los tipos y numero de los parámetros requeridos.
 
-Para no tener que preocuparse de esta tarea tengo disponible en este repositorio el proyecto [ARSoftware.Contpaqi.Comercial.Sdk](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/tree/master/src/ARSoftware.Contpaqi.Comercial.Sdk) que contiene todas las funciones y clases disponibles por el SDK ya declaradas correctamente.
+Para no tener que preocuparse de esta tarea tengo disponible en este repositorio el proyecto [ARSoftware.Contpaqi.Comercial.Sdk](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/tree/master/src/ARSoftware.Contpaqi.Comercial.Sdk) que contiene todas las funciones y clases disponibles por el SDK ya declaradas correctamente. 
 
-Este proyecto está listo para consumirse en tus desarrollos y puedes instalarlo utilizando [NuGet](https://www.nuget.org/packages/ARSoftware.Contpaqi.Comercial.Sdk/).
+La clase [ComercialSdk.cs](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/blob/master/src/ARSoftware.Contpaqi.Comercial.Sdk/ComercialSdk.cs) tiene todas las funciones declaradas y el folder [DatosAbstractos](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/tree/master/src/ARSoftware.Contpaqi.Comercial.Sdk/DatosAbstractos) tiene todas las estructuras declaradas.
+
+## Este proyecto está listo para consumirse en tus desarrollos y puedes instalarlo utilizando [NuGet](https://www.nuget.org/packages/ARSoftware.Contpaqi.Comercial.Sdk/)
+
+Package Manager: 
+```
+NuGet\Install-Package ARSoftware.Contpaqi.Comercial.Sdk
+```
+.NET CLI: 
+```
+dotnet add package ARSoftware.Contpaqi.Comercial.Sdk
+```
+
+Package Reference: 
+```
+<PackageReference Include="ARSoftware.Contpaqi.Comercial.Sdk"/>
+```
