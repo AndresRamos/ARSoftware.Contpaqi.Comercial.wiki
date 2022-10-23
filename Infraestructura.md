@@ -63,7 +63,7 @@ public void AbrirEmpresaYMostrarMensajeError(string rutaIncorrecta)
 ```
 
 # Estructuras De Datos
-El SDK nos proporciona diferentes estructuras de datos o clases que podemos utilizar para crear y modificar catalogs y documentos. Estas clases, como las funciones, tienen que ser declaradas correctamente en nuestra aplicación para poder hacer uso de ellas.
+El SDK nos proporciona diferentes estructuras de datos o clases que podemos utilizar para crear y modificar catalogos y documentos. Estas clases, como las funciones, tienen que ser declaradas correctamente en nuestra aplicación para poder hacer uso de ellas.
 
 Por ejemplo, la declaración de la estructura de documentos es la siguiente:
 
