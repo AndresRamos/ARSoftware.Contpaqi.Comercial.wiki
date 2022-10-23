@@ -17,7 +17,7 @@ El SDK expone objectos y métodos que nos permiten consultar y crear catálogos 
 * En el [Wiki](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/wiki) de este repositorio
 * En mi repositorio de GitHub también podrás encontrar documentos proporcionados por CONTPAQi
   * [Manual del SDK](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/blob/master/docs/ManualSdkComercial.pdf)
-  * [Esquema de la base de datos](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/blob/master/docs/BaseDatosComercial.pdf)
+  * [Esquemas de las tablas de la base de datos](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/blob/master/docs/BaseDatosComercial.pdf)
 * En el [foro oficial de CONTPAQi](https://foros.contpaqi.com/) 
 * En mi [canal de YouTube](https://www.youtube.com/channel/UCKCtPV2efw4qZbrX92gZu2w)
 
