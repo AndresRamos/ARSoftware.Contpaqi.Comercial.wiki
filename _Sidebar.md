@@ -1,4 +1,4 @@
 # Documentacion SDK
 * [Introduccion](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/wiki/Introduccion)
 * [Infraestructura](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/wiki/Infraestructura)
-* [Inicializar y finalizar SDK](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/wiki/Inicializar-Y-Finalizar-SDK)
+* [Inicializar y finalizar SDK](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/wiki/Inicializar-y-finalizar-SDK)
