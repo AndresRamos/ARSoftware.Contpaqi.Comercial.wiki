@@ -4,6 +4,7 @@ En todos los desarrollos donde se consuma el SDK el flujo de trabajo siempre ser
 1. **Inicializar el SDK.** Se debe inicializar la conexión al SDK al inicio de cada proceso.
 1. **Abrir empresa.** Se deberá asignar la empresa con la que se va a trabajar. Solamente se puede trabajar con una empresa a la vez.
 1. **_Correr tus procesos (crear documentos, catálogos, etc..)_**
+1. **Analizar y resolver errores.**
 1. **Cerrar empresa.** Se debe cerrar la empresa antes de finalizar el SDK o si se quiere trabajar con una empresa diferente.
 1. **Terminar el SDK.** Se debe terminar la conexión al SDK para liberar los recursos utilizados por el SDK.
 
@@ -25,11 +26,41 @@ public static extern void fCierraEmpresa();
 
 [DllImport("MGWServicios.dll", EntryPoint = "fTerminaSDK")]
 public static extern void fTerminaSDK();
+
+[DllImport("MGWServicios.dll", EntryPoint = "fError")]
+public static extern void fError(int aNumError, StringBuilder aMensaje, int aLen);
 ```
 
 _Para los sistemas de Factura Electronica y Adminpaq las funciones se declaran con el archivo **MGW_SDK.dll**_
 
 Podrás encontrar la mayoría del listado de las funciones disponibles en el manual del SDK en los [documentos de CONTPAQi](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/tree/master/docs). Lamentablemente los documentos no tienen el 100% de todas las funciones disponibles, y en algunos casos, la documentación de la declaración está incompleta o incorrecta.
+
+# Manejo De Errores
+Como se podrán dar cuenta, muchas de las funciones del SDK regresan un resultado de tipo `int`. Este resultado representa si la operación fue exitosa. El valor `0` representa un resultado exitoso. Cualquier otro valor representa un código de error. Es importante saber cómo leer el mensaje de error de cada código para poder tener una mejor idea de cómo resolverlo.
+
+Para leer el mensaje de error de un código se utiliza la función `fError`. Aqui un ejemplo de su declaracion y un metodo de ayuda:
+```csharp
+[DllImport("MGWServicios.dll", EntryPoint = "fError")]
+public static extern void fError(int aNumError, StringBuilder aMensaje, int aLen);
+
+public string LeeMensajeError(int numeroError)
+{
+    var mensajeError = new StringBuilder(512);
+    fError(numeroError, mensajeError, 512);
+    return mensajeError.ToString();
+}
+
+// Trata de abrir una empresa con una ruta incorrecta donde la función regresara un código de error
+public void AbrirEmpresaYMostrarMensajeError(string rutaIncorrecta)
+{
+    var sdkResult = fAbreEmpresa(rutaIncorrecta);
+    if (sdkResult != 0)
+    {
+        var mensajeError = LeeMensajeError(sdkResult);
+        MessageBox.Show(mensajeError);
+    }
+}
+```
 
 # Estructuras De Datos
 El SDK nos proporciona diferentes estructuras de datos o clases que podemos utilizar para crear y modificar catalogs y documentos. Estas clases, como las funciones, tienen que ser declaradas correctamente en nuestra aplicación para poder hacer uso de ellas.
