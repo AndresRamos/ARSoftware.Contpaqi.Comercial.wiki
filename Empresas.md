@@ -1,7 +1,7 @@
-Para el catálogo de empresas el SDK solo nos permite consultar el listado de empresas dentro del sistema.
+Actualmente el SDK solo nos permite buscar el listado de empresas dadas de alta en el sistema. No podemos crear ni modificar empresas.
 
-# Modelo Ejemplo
-Para consultar el listado de empresa primero debemos crear una clase que representa una empresa.
+# Modelo
+Lo primero que debemos hacer es crear una clase que represente una empresa.
 ```csharp
 public class EmpresaSdk
 {
@@ -12,7 +12,6 @@ public class EmpresaSdk
 ```
 
 # Buscar empresas
-
 Para buscar el listado de empresas hacemos uso de las funciones `fPosPrimerEmpresa` y `fPosSiguienteEmpresa`.
 
 ## Buscar todas las empresas
