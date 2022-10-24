@@ -15,6 +15,7 @@ public class EmpresaSdk
 
 Para buscar el listado de empresas hacemos uso de las funciones `fPosPrimerEmpresa` y `fPosSiguienteEmpresa`.
 
+## Buscar todas las empresas
 ```csharp
 public static List<EmpresaSdk> BuscarEmpresas()
 {
