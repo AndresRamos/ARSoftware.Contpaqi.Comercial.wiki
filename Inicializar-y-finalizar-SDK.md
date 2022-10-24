@@ -82,7 +82,7 @@ public static int InicializarSdk(string usuario, string password)
 
 Hay empresas que tienen interface con el sistema de CONTPAQi Contabilidad. Al momento de abrir la empresa el SDK mostrara una ventana de autenticación donde el usuario deberá ingresar el nombre de usuario y contraseña del sistema de CONTPAQi Contabilidad. Si estamos desarrollando sistemas automatizados sin intervención de un usuario, esto puede ser un inconveniente.
 
-Para inicializar el SDK y que al momento de abrir la empresa no se muestre la ventana de autenticación se hace uso de la función `fInicioSesionSDKCONTPAQi`, que toma como parámetros en nombre de usuario y contraseña del sistema de Contabilidad, después de inicializar el SDK.
+Para inicializar el SDK y que al momento de abrir la empresa no se muestre la ventana de autenticación se hace uso de la función `fInicioSesionSDKCONTPAQi`, que toma como parámetros el nombre de usuario y contraseña del sistema de Contabilidad después de inicializar el SDK.
 ```csharp
 public static int InicializarSdk(string usuario, string password, string usuarioContabilidad, string passwordContabilidad)
 {
