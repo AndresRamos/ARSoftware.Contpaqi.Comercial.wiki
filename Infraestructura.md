@@ -11,9 +11,12 @@ En todos los desarrollos donde se consuma el SDK el flujo de trabajo siempre ser
 # Declaraciones de funciones
 El SDK de CONTPAQi Comercial esta desarrollado en C++ y todas sus funciones se encuentran en el archivo **MGWServicios.dll**.
 
-Para poder consumir el SDK debemos importar el archivo y declarar correctamente las funciones para poder invocarlas dentro de nuestra aplicación. Para hacer esto hacemos uso del atributo **DllImport**.
+Puedes encontrar la mayoría del listado de las funciones disponibles en el manual del SDK en [documentos de CONTPAQi](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/tree/master/docs). Lamentablemente el manual no tiene todas las funciones disponibles y en algunos casos la documentación de la declaración está incompleta o incorrecta.
+
+Para poder consumir el SDK debemos importar el archivo **MGWServicios.dll** y declarar correctamente las funciones para poder invocarlas dentro de nuestra aplicación. Para hacer esto hacemos uso del atributo **DllImport**. 
 
 Ejemplo de cómo declarar las funciones:
+
 ```csharp
 [DllImport("MGWServicios.dll", EntryPoint = "fSetNombrePAQ")]
 public static extern int fSetNombrePAQ(string aSistema);
@@ -31,9 +34,9 @@ public static extern void fTerminaSDK();
 public static extern void fError(int aNumError, StringBuilder aMensaje, int aLen);
 ```
 
-_Para los sistemas de Factura Electronica y Adminpaq las funciones se declaran con el archivo **MGW_SDK.dll**_
+_Para los sistemas Factura Electronica y Adminpaq las funciones se declaran con el archivo **MGW_SDK.dll**._
 
-Podrás encontrar la mayoría del listado de las funciones disponibles en el manual del SDK en los [documentos de CONTPAQi](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/tree/master/docs). Lamentablemente los documentos no tienen el 100% de todas las funciones disponibles, y en algunos casos, la documentación de la declaración está incompleta o incorrecta.
+**Puedes encontrar las declaraciones de todas las funciones en la clase [ComercialSdk.cs](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/blob/master/src/ARSoftware.Contpaqi.Comercial.Sdk/ComercialSdk.cs).**
 
 # Manejo De Errores
 Como se podrán dar cuenta, muchas de las funciones del SDK regresan un resultado de tipo `int`. Este resultado representa si la operación fue exitosa. El valor `0` representa un resultado exitoso. Cualquier otro valor representa un código de error. Es importante saber cómo leer el mensaje de error de cada código para poder tener una mejor idea de cómo resolverlo.
@@ -63,9 +66,9 @@ public void AbrirEmpresaYMostrarMensajeError(string rutaIncorrecta)
 ```
 
 # Estructuras De Datos
-El SDK nos proporciona diferentes estructuras de datos o clases que podemos utilizar para crear y modificar catalogos y documentos. Estas clases, como las funciones, tienen que ser declaradas correctamente en nuestra aplicación para poder hacer uso de ellas.
+El SDK nos proporciona diferentes estructuras de datos o clases que podemos utilizar para crear y modificar catálogos y documentos. Estas clases, como las funciones, tienen que ser declaradas correctamente en nuestra aplicación para poder hacer uso de ellas. Puedes encontrar las estructuras disponibles utilizadas por el SDK en el manual del SDK en los [documentos de CONTPAQi](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/tree/master/docs).
 
-Por ejemplo, la declaración de la estructura de documentos es la siguiente:
+Por ejemplo, la declaración de la estructura de un documento es la siguiente:
 
 ```csharp
 [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi, Pack = 4)]
@@ -104,21 +107,22 @@ public struct tDocumento
 }
 ```
 
-Podrás encontrar el listado de las estructuras disponibles en el manual del SDK en los [documentos de CONTPAQi](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/tree/master/docs).
+**Puedes encontrar las declaraciones de todas las estructuras en el folder [DatosAbstractos](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/tree/master/src/ARSoftware.Contpaqi.Comercial.Sdk/DatosAbstractos)**
 
 # Proyecto NuGet
 Declarar todas las funciones y clases disponibles en el SDK puede ser una tarea compleja. Hay la posibilidad de equivocarse en la declaración de los nombres de las funciones o de equivocarse en los tipos y numero de los parámetros requeridos.
 
-Para no tener que preocuparse de esta tarea tengo disponible en este repositorio el proyecto [ARSoftware.Contpaqi.Comercial.Sdk](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/tree/master/src/ARSoftware.Contpaqi.Comercial.Sdk) que contiene todas las funciones y clases disponibles por el SDK ya declaradas correctamente. 
+Para no tener que preocuparse de esta tarea tengo disponible en este repositorio el proyecto [ARSoftware.Contpaqi.Comercial.Sdk](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/tree/master/src/ARSoftware.Contpaqi.Comercial.Sdk) que contiene todas las funciones y clases disponibles por el SDK ya declaradas correctamente.
 
-La clase [ComercialSdk.cs](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/blob/master/src/ARSoftware.Contpaqi.Comercial.Sdk/ComercialSdk.cs) tiene todas las funciones declaradas y el folder [DatosAbstractos](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/tree/master/src/ARSoftware.Contpaqi.Comercial.Sdk/DatosAbstractos) tiene todas las estructuras declaradas.
+Este proyecto está listo para consumirse en tus desarrollos y puedes instalarlo utilizando [NuGet](https://www.nuget.org/packages/ARSoftware.Contpaqi.Comercial.Sdk/).
 
-## Este proyecto está listo para consumirse en tus desarrollos y puedes instalarlo utilizando [NuGet](https://www.nuget.org/packages/ARSoftware.Contpaqi.Comercial.Sdk/)
+## Instalar librería utilizando [NuGet](https://www.nuget.org/packages/ARSoftware.Contpaqi.Comercial.Sdk/)
 
 Package Manager: 
 ```
 NuGet\Install-Package ARSoftware.Contpaqi.Comercial.Sdk
 ```
+
 .NET CLI: 
 ```
 dotnet add package ARSoftware.Contpaqi.Comercial.Sdk
