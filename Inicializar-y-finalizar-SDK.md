@@ -1,15 +1,15 @@
 # Inicializar el SDK
 Siempre que queramos trabajar con el SDK lo primero que debemos hacer es iniciar el SDK.
 
-## Flujo de trabajo
-1. Establecer el directorio de trabajo actual de la aplicación en el directorio donde se encuentra el SDK.
-1. Autenticarse con el sistema
-1. Iniciar el SDK
-
 Existen tres maneras de Iniciar el SDK
 * Sin parámetros (el usuario ingresara sus credenciales)
 * Con parámetros
 * Con parámetros de Contabilidad
+
+El flujo de trabajo es el siguiente:
+1. Establecer el directorio de trabajo actual de la aplicación en el directorio donde se encuentra el SDK.
+1. Autenticarse con el sistema
+1. Iniciar el SDK
 
 ## Establecer el directorio de trabajo
 
