@@ -1,25 +1,42 @@
 # Inicializar el SDK
-Siempre que queramos trabajar con el SDK lo primero que debemos hacer es iniciar el SDK.
+Lo primero que debemos hacer para trabajar con el SDK es iniciarlo.
 
-Existen tres maneras de Iniciar el SDK
-* Sin parámetros (el usuario ingresara sus credenciales)
+Existen tres maneras de iniciar el SDK:
+* Sin parámetros
 * Con parámetros
-* Con parámetros de Contabilidad
+* Con parámetros de CONTPAQi Contabilidad
 
-El flujo de trabajo es el siguiente:
-1. Establecer el directorio de trabajo actual de la aplicación en el directorio donde se encuentra el SDK.
+Flujo de trabajo:
+1. Establecer el directorio de trabajo actual de la aplicación en el directorio donde se encuentra el SDK
 1. Autenticarse con el sistema
 1. Iniciar el SDK
 
-## Establecer el directorio de trabajo
+## Establecer el directorio de trabajo actual
+Para que nuestra aplicación pueda encontrar y cargar el archivo del SDK y así poder inicializarlo debemos primero establecer el directorio de trabajo actual de la aplicación en la ruta donde se encuentra el SDK. Hacemos esto invocando la función [Directory.SetCurrentDirectory](https://learn.microsoft.com/en-us/dotnet/api/system.io.directory.setcurrentdirectory).
 
-Para que nuestra aplicación pueda iniciar el SDK debemos antes establecer el directorio de trabajo en la ruta donde se encuentra el SDK para que nuestra aplicación pueda encontrar y cargar el archivo del SDK.
+Normalmente, si instalamos el sistema de CONTPAQi Comercial en una computadora x86 (32 bits), la ruta del archivo del SDK es _"C:\Program Files\Compac\COMERCIAL\MGWServicios.dll"_. 
 
-Ejemplo de cómo establecer el directorio de trabajo:
+Ejemplo: 
+```csharp
+Directory.SetCurrentDirectory(@"C:\Program Files\Compac\COMERCIAL")
+```
 
+¿Por qué no debemos utilizar siempre esta ruta?
+* El sistema puede estar instalado en una computadora x64 (64 bits)
+* El sistema puede estar instalado en una ruta diferente a la convención, como, por ejemplo, en el disco "D:".
+
+En mi caso, que tengo instalado el sistema en una computadora x64, la ruta seria _"C:\Program Files (x86)\Compac\COMERCIAL\MGWServicios.dll"_. 
+
+Ejemplo: 
+```csharp
+Directory.SetCurrentDirectory(@"C:\Program Files (x86)\Compac\COMERCIAL)
+```
+
+CONTPAQi Comercial guarda la ruta a la carpeta donde se encuentra el SDK en el Windows Registry. Si queremos asignar la ruta de trabajo correctamente podemos ir y buscar esta ruta en `"SOFTWARE\\Computación en Acción, SA CV\\CONTPAQ I COMERCIAL"` y leer el valor del dato `DirectorioBase`.
+
+Ejemplo de cómo establecer el directorio de trabajo actual:
 ```csharp
 private const string NombreLlaveRegistroComercial = @"SOFTWARE\\Computación en Acción, SA CV\\CONTPAQ I COMERCIAL";
-private const string NombrePaqComercial = "CONTPAQ I COMERCIAL";
 
 private static void SetCurrentDirectory()
 {
@@ -43,13 +60,13 @@ private static string GetDirectorioBaseFromRegistry(string nombreLlaveRegistro)
     return directorioBaseKey.ToString();
 }
 ```
+
 Constantes:
 * `NombreLlaveRegistroComercial` - Llave del Registry en Windows que utilizaremos para encontrar la ruta donde se encuentra el SDK.
-* `NombrePaqComercial` - Nombre del sistema que se pasa como parámetro en la función `fSetNombrePAQ`
 
 Funciones:
 * `GetDirectorioBaseFromRegistry` - Busca la llave del registro con nombre `NombreLlaveRegistroComercial` y regresa la ruta del directorio donde se encuentra el SDK.
-* `SetCurrentDirectory` - Establece el directorio de trabajo en la ruta donde se encuentra el SDK para que nuestra aplicación pueda encontrar el archivo del SDK.
+* `SetCurrentDirectory` - Establece el directorio de trabajo actual de la aplicacion en la ruta donde se encuentra el SDK para poder encontrar el archivo del SDK.
 
 ## Inicializar SDK
 Para iniciar el SDK hacemos uso de la función `fSetNombrePAQ`. Esta función iniciará la conexión con el sistema y mostrará una ventana de autenticación donde el usuario podrá ingresar su nombre de usuario y contraseña.
