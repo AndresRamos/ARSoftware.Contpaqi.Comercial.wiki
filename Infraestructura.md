@@ -49,21 +49,26 @@ Ejemplo como podemos leer el mensaje de error de un código:
 [DllImport("MGWServicios.dll", EntryPoint = "fError")]
 public static extern void fError(int aNumError, StringBuilder aMensaje, int aLen);
 
-public string LeeMensajeError(int numeroError)
+public class ResultadoSdk
 {
-    var mensajeError = new StringBuilder(512);
-    fError(numeroError, mensajeError, 512);
-    return mensajeError.ToString();
+    public const int Exitoso = 0;
+
+    public static string LeerMensajeError(int numeroError)
+    {
+        var mensajeError = new StringBuilder(512);
+        ComercialSdk.fError(numeroError, mensajeError, 512);
+        return mensajeError.ToString();
+    }
 }
 
 // Trata de abrir una empresa con una ruta incorrecta donde la función regresara un código de error
-public void AbrirEmpresaYMostrarMensajeError(string rutaIncorrecta)
+void AbrirEmpresaYMostrarMensajeError(string rutaIncorrecta)
 {
-    var sdkResult = fAbreEmpresa(rutaIncorrecta);
-    if (sdkResult != 0)
+    int resultadoSdk = ComercialSdk.fAbreEmpresa(rutaIncorrecta);
+    if (resultadoSdk != ResultadoSdk.Exitoso)
     {
-        var mensajeError = LeeMensajeError(sdkResult);
-        MessageBox.Show(mensajeError);
+        string mensajeError = ResultadoSdk.LeerMensajeError(resultadoSdk);
+        Console.WriteLine(mensajeError);
     }
 }
 ```
