@@ -23,7 +23,7 @@ Directory.SetCurrentDirectory(@"C:\Program Files\Compac\COMERCIAL")
 
 ¿Por qué no debemos utilizar siempre esta ruta?
 * El sistema puede estar instalado en una computadora x64 (64 bits)
-* El sistema puede estar instalado en una ruta diferente a la convención, como, por ejemplo, en el disco "D:".
+* El sistema puede estar instalado en una ruta diferente a la convención, por ejemplo, en el disco "D:".
 
 En mi caso, que tengo instalado el sistema en una computadora x64, la ruta seria _"C:\Program Files (x86)\Compac\COMERCIAL\MGWServicios.dll"_. 
 
@@ -66,14 +66,21 @@ Constantes:
 
 Funciones:
 * `GetDirectorioBaseFromRegistry` - Busca la llave del registro con nombre `NombreLlaveRegistroComercial` y regresa la ruta del directorio donde se encuentra el SDK.
-* `SetCurrentDirectory` - Establece el directorio de trabajo actual de la aplicacion en la ruta donde se encuentra el SDK para poder encontrar el archivo del SDK.
+* `SetCurrentDirectory` - Establece el directorio de trabajo actual de la aplicación en la ruta donde se encuentra el SDK para poder encontrar el archivo del SDK.
 
-## Inicializar SDK
-Para iniciar el SDK hacemos uso de la función `fSetNombrePAQ`. Esta función iniciará la conexión con el sistema y mostrará una ventana de autenticación donde el usuario podrá ingresar su nombre de usuario y contraseña.
+Una vez establecido el directorio de trabajo actual de la aplicación podemos continuar a iniciar el SDK.
 
-La función `fSetNombrePAQ` retorna `0` si la operación fue exitosa. En caso de no poder establecer una conexión al SDK o que las credenciales ingresadas por el usuario no sean validas, el valor de retorno sera un código de error.
+## Inicializar SDK sin parámetros
+Para iniciar el SDK hacemos uso de la función `fSetNombrePAQ`. Esta función inicia la conexión con el sistema y muestra una ventana de autenticación donde el usuario podrá ingresar su nombre de usuario y contraseña. La función `fSetNombrePAQ` toma como parámetro el nombre del sistema con el que vamos a trabajar que para Comercial seria `"CONTPAQ I Comercial"`.
 
+La función `fSetNombrePAQ` retorna un valor de tipo `int`:
+* Si el valor es `0` el SDK se inicializo exitosamente.
+* Otro valor sería un código de error donde no se pudo establecer una conexión al SDK o las credenciales ingresadas por el usuario no son válidas.
+
+Ejemplo de cómo iniciar el SDK sin parámetros:
 ```csharp
+public const string NombrePaq = "CONTPAQ I Comercial"
+
 public static int InicializarSdk()
 {
     SetCurrentDirectory();
@@ -82,10 +89,13 @@ public static int InicializarSdk()
 ```
 
 ## Inicializar SDK Con Parámetros
+Si queremos iniciar el SDK y pasarle programáticamente el nombre de usuario y contraseña para que el sistema no muestre la ventana de autenticacion y no se requiera que un usuario ingrese sus credenciales manualmente, podemos hacer uso de la función `fInicioSesionSDK` antes de llamar la función `fSetNombrePAQ`.
 
-Si queremos iniciar el SDK y pasarle programáticamente el nombre de usuario y contraseña para que no se requiera que un usuario las ingrese manualmente, podemos hacerlo haciendo uso de la función `fInicioSesionSDK`, que toma como parámetros el nombre de usuario y contraseña, antes de llamar la función `fSetNombrePAQ`.
+La función `fInicioSesionSDK` toma como parámetros el nombre de usuario y contraseña del sistema de CONTPAQi Comercial.
 
-Si las credenciales pasadas como parámetros en la función `fInicioSesionSDK` son correctos y se inicializa el SDK el valor de retorno sera `0`. De lo contrario el valor de retorno sera un código de error.
+Si las credenciales pasadas como parámetros a la función `fInicioSesionSDK` son correctas, la función `fSetNombrePAQ` retorna el valor `0`, de lo contrario el valor de retorno sera un código de error.
+
+Ejemplo de cómo iniciar el SDK con parámetros:
 ```csharp
 public static int InicializarSdk(string usuario, string password)
 {
@@ -96,10 +106,13 @@ public static int InicializarSdk(string usuario, string password)
 ```
 
 ## Inicializar SDK Con Parámetros Contabilidad
+Hay empresas en CONTPAQi Comercial que hacen interface con el sistema de CONTPAQi Contabilidad. Al momento de abrir la empresa el SDK muestra una ventana de autenticación donde el usuario deberá ingresar el nombre de usuario y contraseña del sistema de CONTPAQi Contabilidad. Si estamos desarrollando sistemas automatizados sin intervención de un usuario, esto puede ser un inconveniente.
 
-Hay empresas que tienen interface con el sistema de CONTPAQi Contabilidad. Al momento de abrir la empresa el SDK mostrara una ventana de autenticación donde el usuario deberá ingresar el nombre de usuario y contraseña del sistema de CONTPAQi Contabilidad. Si estamos desarrollando sistemas automatizados sin intervención de un usuario, esto puede ser un inconveniente.
+Para inicializar el SDK y que al momento de abrir la empresa no se muestre la ventana de autenticación hacemos uso de la función `fInicioSesionSDKCONTPAQi` después de inicializar el SDK.
 
-Para inicializar el SDK y que al momento de abrir la empresa no se muestre la ventana de autenticación se hace uso de la función `fInicioSesionSDKCONTPAQi`, que toma como parámetros el nombre de usuario y contraseña del sistema de Contabilidad después de inicializar el SDK.
+La funcion `fInicioSesionSDKCONTPAQi` toma como parámetros el nombre de usuario y contraseña del sistema de Contabilidad.
+
+Ejemplo de cómo iniciar el SDK con parámetros de CONTPAQi Contabilidad:
 ```csharp
 public static int InicializarSdk(string usuario, string password, string usuarioContabilidad, string passwordContabilidad)
 {
@@ -114,10 +127,11 @@ public static int InicializarSdk(string usuario, string password, string usuario
 ```
 
 # Terminar el SDK
+Al terminar de utilizar el SDK y antes de cerrar nuestra aplicacion es necesario siempre terminar la conexión con el SDK para liberar todos los recursos que el SDK haya utilizado. 
 
-Al terminar de utilizar el SDK es necesario siempre terminar la conexión con el SDK para liberar todos los recursos que el SDK haya utilizado. 
 Para terminar el SDK hacemos uso de la función `fTerminaSDK`.
 
+Ejemplo de cómo terminar el sdK:
 ```csharp
 public static void TerminarSdk()
 {
@@ -126,9 +140,9 @@ public static void TerminarSdk()
 ```
 
 # Abrir empresa
+Después de inicializar el SDK el siguiente paso es abrir la empresa con la que el SDK va a trabajar. Para abrir una empresa hacemos uso de la función `fAbreEmpresa` que toma como parámetro la ruta del directorio donde se encuentra la empresa.
 
-Después de inicializar el SDK el siguiente paso es abrir la empresa con la que vamos a trabajar. Para abrir una empresa hacemos uso de la función `fAbreEmpresa` que toma como parámetro la ruta del directorio donde se encuentra la empresa.
-
+Ejemplo de cómo abrir una empresa:
 ```csharp
 public static int AbrirEmpresa(string rutaEmpresa)
 {
@@ -139,6 +153,7 @@ public static int AbrirEmpresa(string rutaEmpresa)
 # Cerrar empresa
 Después de haber trabajado con el SDK y antes de terminar el SDK es necesario cerrar la empresa abierta. Para cerrar la empresa hacemos uso de la función `fCierraEmpresa`.
 
+Ejemplo de cómo cerrar una empresa:
 ```csharp
 public static void CerrarEmpresa()
 {
