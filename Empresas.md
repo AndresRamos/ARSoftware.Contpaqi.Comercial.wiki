@@ -1,7 +1,11 @@
 Actualmente el SDK solo nos permite buscar el listado de empresas dadas de alta en el sistema. No podemos crear ni modificar empresas.
 
-# Modelo
-Lo primero que debemos hacer es crear una clase que represente una empresa.
+# Buscar empresas
+
+## Modelo
+
+Lo primero que debemos hacer es crear una clase que represente una empresa. Podemos tomar como referencia la tabla `Empresas` de la base de datos **Generales** del sistema para decidir qué datos queremos agregar.
+
 ```csharp
 public class EmpresaSdk
 {
@@ -11,10 +15,10 @@ public class EmpresaSdk
 }
 ```
 
-# Buscar empresas
+## Buscar todas las empresas
 Para buscar el listado de empresas hacemos uso de las funciones `fPosPrimerEmpresa` y `fPosSiguienteEmpresa`.
 
-## Buscar todas las empresas
+Ejemplo de cómo buscar el listado de empresa creadas en el sistema:
 ```csharp
 public static List<EmpresaSdk> BuscarEmpresas()
 {
