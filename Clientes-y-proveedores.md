@@ -31,128 +31,172 @@ public class ClienteSdk
 
 ## Leer datos del cliente
 ```csharp
+/// <summary>
+///     Lee los datos del cliente donde el SDK esta posicionado
+/// </summary>
+/// <returns>Regresa un cliente con los sus datos asignados</returns>
 private static ClienteSdk LeerDatosCliente()
 {
-    var idDb = new StringBuilder(3000);
-    var codigoDb = new StringBuilder(3000);
-    var razonSocialDb = new StringBuilder(3000);
-    var rfcDb = new StringBuilder(3000);
+    // Declarar variables a leer de la base de datos
+    var idBd = new StringBuilder(3000);
+    var codigoBd = new StringBuilder(3000);
+    var razonSocialBd = new StringBuilder(3000);
+    var rfcBd = new StringBuilder(3000);
 
-    int resultado = ComercialSdk.fLeeDatoCteProv("CIDCLIENTEPROVEEDOR", idDb, 3000);
-    if (resultado != 0)
-        throw new Exception(ResultadoSdk.LeerMensajeError(resultado));
+    // Leer los datos de cliente donde el SDK esta posicionado
+    ComercialSdk.fLeeDatoCteProv("CIDCLIENTEPROVEEDOR", idBd, 3000).TirarSiEsError();
+    ComercialSdk.fLeeDatoCteProv("CCODIGOCLIENTE", codigoBd, 3000).TirarSiEsError();
+    ComercialSdk.fLeeDatoCteProv("CRAZONSOCIAL", razonSocialBd, 3000).TirarSiEsError();
+    ComercialSdk.fLeeDatoCteProv("CRFC", rfcBd, 3000).TirarSiEsError();
 
-    resultado = ComercialSdk.fLeeDatoCteProv("CCODIGOCLIENTE", codigoDb, 3000);
-    if (resultado != 0)
-        throw new Exception(ResultadoSdk.LeerMensajeError(resultado));
-
-    resultado = ComercialSdk.fLeeDatoCteProv("CRAZONSOCIAL", razonSocialDb, 3000);
-    if (resultado != 0)
-        throw new Exception(ResultadoSdk.LeerMensajeError(resultado));
-
-    resultado = ComercialSdk.fLeeDatoCteProv("CRFC", rfcDb, 3000);
-    if (resultado != 0)
-        throw new Exception(ResultadoSdk.LeerMensajeError(resultado));
-
+    // Instanciar un cliente y asignar los datos leeidos
     return new ClienteSdk
     {
-        Id = int.Parse(idDb.ToString()),
-        Codigo = codigoDb.ToString(),
-        RazonSocial = razonSocialDb.ToString(),
-        Rfc = rfcDb.ToString()
+        Id = int.Parse(idBd.ToString()),
+        Codigo = codigoBd.ToString(),
+        RazonSocial = razonSocialBd.ToString(),
+        Rfc = rfcBd.ToString()
     };
 }
 ```
 
 ## Buscar cliente por id
 ```csharp
-private static ClienteSdk BuscarClientePorId(int id)
+/// <summary>
+///     Buscar un cliente por id
+/// </summary>
+/// <param name="clienteId">El id del cliente a buscr</param>
+/// <returns>El cliente a buscar</returns>
+private static ClienteSdk BuscarClientePorId(int clienteId)
 {
-    return ComercialSdk.fBuscaIdCteProv(id) == 0 ? LeerDatosCliente() : null;
+    // Buscar el cliente por ID
+    // Si el cliente existe el SDK se posiciona en el registro
+    ComercialSdk.fBuscaIdCteProv(clienteId).TirarSiEsError();
+
+    // Leer los datos del cliente donde el SDK esta posicionado
+    return LeerDatosCliente();
 }
 ```
 
 ## Buscar cliente por código
 ```csharp
-public static ClienteSdk BuscarPorCodigo(string codigoCliente)
-{
-    return ComercialSdk.fBuscaCteProv(codigoCliente) == 0 ? LeerDatosCliente() : null;
-}
+ /// <summary>
+ ///     Buscar un cliente por codigo
+ /// </summary>
+ /// <param name="clienteCodigo">El codigo del cliente a buscar</param>
+ /// <returns>El cliente a buscar</returns>
+ public static ClienteSdk BuscarClientePorCodigo(string clienteCodigo)
+ {
+     // Buscar el cliente por codigo
+     // Si el cliente existe el SDK se posiciona en el registro
+     ComercialSdk.fBuscaCteProv(clienteCodigo).TirarSiEsError();
+
+     // Leer los datos del cliente donde el SDK esta posicionado
+     return LeerDatosCliente();
+ }
 ```
 
 ## Buscar todos los clientes
 ```csharp
+/// <summary>
+///     Busca todos los clientes.
+/// </summary>
+/// <returns>La lista de clientes.</returns>
 public static List<ClienteSdk> BuscarClientes()
 {
-    var clientes = new List<ClienteSdk>();
+    var clientesList = new List<ClienteSdk>();
 
+    // Posicionarse en el primer registro
     int resultado = ComercialSdk.fPosPrimerCteProv();
-    if (resultado == 0)
-        clientes.Add(LeerDatosCliente());
-    else
-        return clientes;
-
-    while (ComercialSdk.fPosSiguienteCteProv() == 0)
+    if (resultado == SdkConstantes.CodigoExito)
     {
-        clientes.Add(LeerDatosCliente());
+        // Leer los datos del cliente donde el SDK esta posicionado
+        clientesList.Add(LeerDatosCliente());
+    }
+    else
+        return clientesList;
+
+    // Posicionarse en el siguiente registro mientra sea posible
+    while (ComercialSdk.fPosSiguienteCteProv() == SdkConstantes.CodigoExito)
+    {
+        // Leer los datos del cliente donde el SDK esta posicionado
+        clientesList.Add(LeerDatosCliente());
+
+        // Checar si el indice esta posicionado en el ultimo y salir del loop si es asi
         if (ComercialSdk.fPosEOFCteProv() == 1)
             break;
     }
 
-    return clientes;
+    return clientesList;
 }
 ```
 
 # Crear cliente
 ```csharp
-public static int Crear(tCteProv cliente)
+/// <summary>
+///     Crear un nuevo cliente
+/// </summary>
+/// <param name="cliente">Cliente del cual se asignaran los datos</param>
+/// <returns>El id del cliente creado</returns>
+public static int CrearCliente(ClienteSdk cliente)
 {
+    // Instanciar un cliente con la estructura tCteProv
+    var clienteNuevo = new tCteProv
+    {
+        cCodigoCliente = cliente.Codigo,
+        cRazonSocial = cliente.RazonSocial,
+        cRFC = cliente.Rfc,
+        cFechaAlta = DateTime.Today.ToString("MM/dd/yyyy"),
+        cEstatus = 1
+    };
+
+    // Declarar una variable donde se asignara el id del nuevo cliente
     var clienteId = 0;
-    int resultado = ComercialSdk.fAltaCteProv(ref clienteId, ref cliente);
-    if (resultado != 0)
-        throw new Exception(ResultadoSdk.LeerMensajeError(resultado));
+
+    // Crear cliente nuevo
+    ComercialSdk.fAltaCteProv(ref clienteId, ref clienteNuevo).TirarSiEsError();
+
+    // Regresar el id del nuevo cliente
     return clienteId;
 }
 ```
-# Modificar cliente
+# Actualizar cliente
 ```csharp
-public static void Actualizar(ClienteSdk cliente)
+/// <summary>
+///     Actualiza un cliente
+/// </summary>
+/// <param name="cliente">Cliente del que se asignaran los datos a modificar</param>
+public static void ActualizarCliente(ClienteSdk cliente)
 {
-    int resultado = ComercialSdk.fBuscaIdCteProv(cliente.Id);
-    if (resultado != 0)
-        throw new Exception(ResultadoSdk.LeerMensajeError(resultado));
+    // Buscar el cliente por codigo
+    // Si el cliente existe el SDK se posiciona en el registro
+    ComercialSdk.fBuscaCteProv(cliente.Codigo).TirarSiEsError();
 
-    resultado = ComercialSdk.fEditaCteProv();
-    if (resultado != 0)
-        throw new Exception(ResultadoSdk.LeerMensajeError(resultado));
+    // Activar el modo de edicion
+    ComercialSdk.fEditaCteProv().TirarSiEsError();
 
-    resultado = ComercialSdk.fSetDatoCteProv("CCODIGOCLIENTE", cliente.Codigo);
-    if (resultado != 0)
-        throw new Exception(ResultadoSdk.LeerMensajeError(resultado));
+    // Actualizar los campos del registro
+    ComercialSdk.fSetDatoCteProv("CCODIGOCLIENTE", cliente.Codigo).TirarSiEsError();
+    ComercialSdk.fSetDatoCteProv("CRAZONSOCIAL", cliente.RazonSocial).TirarSiEsError();
+    ComercialSdk.fSetDatoCteProv("CRFC", cliente.Rfc).TirarSiEsError();
 
-    resultado = ComercialSdk.fSetDatoCteProv("CRAZONSOCIAL", cliente.RazonSocial);
-    if (resultado != 0)
-        throw new Exception(ResultadoSdk.LeerMensajeError(resultado));
-
-    resultado = ComercialSdk.fSetDatoCteProv("CRFC", cliente.Rfc);
-    if (resultado != 0)
-        throw new Exception(ResultadoSdk.LeerMensajeError(resultado));
-
-    resultado = ComercialSdk.fGuardaCteProv();
-    if (resultado != 0)
-        throw new Exception(ResultadoSdk.LeerMensajeError(resultado));
+    // Guardar los cambios realizados al registro
+    ComercialSdk.fGuardaCteProv().TirarSiEsError();
 }
 ```
 # Eliminar cliente
 ```csharp
-public static void Eliminar(int id)
+/// <summary>
+///     Elimina un cliente
+/// </summary>
+/// <param name="cliente">El cliente a eliminar</param>
+public static void EliminarCliente(ClienteSdk cliente)
 {
-    int resultado = ComercialSdk.fBuscaIdCteProv(id);
-    if (resultado != 0)
-        throw new Exception(ResultadoSdk.LeerMensajeError(resultado));
+    // Buscar el cliente por codigo
+    // Si el cliente existe el SDK se posiciona en el registro
+    ComercialSdk.fBuscaCteProv(cliente.Codigo).TirarSiEsError();
 
-    resultado = ComercialSdk.fBorraCteProv();
-    if (resultado != 0)
-        throw new Exception(ResultadoSdk.LeerMensajeError(resultado));
+    // Borrar el cliente
+    ComercialSdk.fBorraCteProv().TirarSiEsError();
 }
 ```
