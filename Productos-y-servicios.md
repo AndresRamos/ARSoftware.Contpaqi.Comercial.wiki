@@ -37,9 +37,9 @@ public class ProductoSdk
 ## Leer datos del producto
 ```csharp
 /// <summary>
-///     Lee los datos del producto donde el SDK esta posicionado
+///     Lee los datos del producto donde el SDK esta posicionado.
 /// </summary>
-/// <returns>Regresa un producto con los sus datos asignados</returns>
+/// <returns>Regresa un producto con los sus datos asignados.</returns>
 private static ProductoSdk LeerDatosProducto()
 {
     // Declarar variables a leer de la base de datos
@@ -68,10 +68,10 @@ private static ProductoSdk LeerDatosProducto()
 ## Buscar producto por id
 ```csharp
 /// <summary>
-///     Busca un producto por id
+///     Busca un producto por id.
 /// </summary>
-/// <param name="productoId">El id del producto a buscar</param>
-/// <returns>El producto a buscar</returns>
+/// <param name="productoId">El id del producto a buscar.</param>
+/// <returns>El producto a buscar.</returns>
 public static ProductoSdk BuscarProductoPorId(int productoId)
 {
     // Buscar el producto por id
@@ -85,12 +85,11 @@ public static ProductoSdk BuscarProductoPorId(int productoId)
 
 ## Buscar producto por código
 ```csharp
-
 /// <summary>
-///     Busca un producto por codigo
+///     Busca un producto por codigo.
 /// </summary>
-/// <param name="productoCodigo">El codigo del producto a buscar</param>
-/// <returns>El producto a buscar</returns>
+/// <param name="productoCodigo">El codigo del producto a buscar.</param>
+/// <returns>El producto a buscar.</returns>
 public static ProductoSdk BuscarProductoPorCodigo(string productoCodigo)
 {
     // Buscar el producto por codigo
@@ -143,8 +142,8 @@ public static List<ProductoSdk> BuscarProductos()
 /// <summary>
 ///     Crea un producto nuevo.
 /// </summary>
-/// <param name="producto">Producto del cual se asignaran los datos</param>
-/// <returns>El id del producto creado</returns>
+/// <param name="producto">Producto del cual se asignaran los datos.</param>
+/// <returns>El id del producto creado.</returns>
 public static int CrearProducto(ProductoSdk producto)
 {
     // Instanciar un producto con la estructura tProducto del SDK
@@ -170,9 +169,9 @@ public static int CrearProducto(ProductoSdk producto)
 # Actualizar producto
 ```csharp
 /// <summary>
-///     Actualiza un producto
+///     Actualiza un producto.
 /// </summary>
-/// <param name="producto">Producto del que se asignaran los datos a modificar</param>
+/// <param name="producto">Producto del que se asignaran los datos a modificar.</param>
 public static void ActualizarProducto(ProductoSdk producto)
 {
     // Buscar el producto por codigo
