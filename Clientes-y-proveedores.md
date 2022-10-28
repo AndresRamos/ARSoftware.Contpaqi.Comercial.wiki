@@ -34,7 +34,7 @@ public class ClienteSdk
 
     public override string ToString()
     {
-        return $"{Id} - {Codigo} - {RazonSocial} - {Rfc}";
+        return $"{Id} - {Codigo} - {RazonSocial} - {Rfc} - {Tipo}";
     }
 }
 ```
@@ -194,7 +194,6 @@ public static void ActualizarCliente(ClienteSdk cliente)
     ComercialSdk.fEditaCteProv().TirarSiEsError();
 
     // Actualizar los campos del registro donde el SDK esta posicionado
-    ComercialSdk.fSetDatoCteProv("CCODIGOCLIENTE", cliente.Codigo).TirarSiEsError();
     ComercialSdk.fSetDatoCteProv("CRAZONSOCIAL", cliente.RazonSocial).TirarSiEsError();
     ComercialSdk.fSetDatoCteProv("CRFC", cliente.Rfc).TirarSiEsError();
 
