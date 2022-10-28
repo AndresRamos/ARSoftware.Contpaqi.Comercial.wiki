@@ -27,6 +27,11 @@ public class ClienteSdk
     /// </summary>
     public string Rfc { get; set; }
 
+    /// <summary>
+    ///     Campo CTIPOCLIENTE - Tipo de cliente o proveedor: 1 = Cliente 2 = Cliente/Proveedor 3 = Proveedor
+    /// </summary>
+    public int Tipo { get; set; }
+
     public override string ToString()
     {
         return $"{Id} - {Codigo} - {RazonSocial} - {Rfc}";
@@ -47,20 +52,23 @@ private static ClienteSdk LeerDatosCliente()
     var codigoBd = new StringBuilder(3000);
     var razonSocialBd = new StringBuilder(3000);
     var rfcBd = new StringBuilder(3000);
+    var tipoBd = new StringBuilder(3000);
 
     // Leer los datos del registro donde el SDK esta posicionado
     ComercialSdk.fLeeDatoCteProv("CIDCLIENTEPROVEEDOR", idBd, 3000).TirarSiEsError();
     ComercialSdk.fLeeDatoCteProv("CCODIGOCLIENTE", codigoBd, 3000).TirarSiEsError();
     ComercialSdk.fLeeDatoCteProv("CRAZONSOCIAL", razonSocialBd, 3000).TirarSiEsError();
     ComercialSdk.fLeeDatoCteProv("CRFC", rfcBd, 3000).TirarSiEsError();
-
+    ComercialSdk.fLeeDatoCteProv("CTIPOCLIENTE", tipoBd, 3000).TirarSiEsError();
+    
     // Instanciar un cliente y asignar los datos de la base de datos
     return new ClienteSdk
     {
         Id = int.Parse(idBd.ToString()),
         Codigo = codigoBd.ToString(),
         RazonSocial = razonSocialBd.ToString(),
-        Rfc = rfcBd.ToString()
+        Rfc = rfcBd.ToString(),
+        Tipo = int.Parse(tipoBd.ToString())
     };
 }
 ```
@@ -156,6 +164,7 @@ public static int CrearCliente(ClienteSdk cliente)
         cCodigoCliente = cliente.Codigo,
         cRazonSocial = cliente.RazonSocial,
         cRFC = cliente.Rfc,
+        cTipoCliente = cliente.Tipo,
         cFechaAlta = DateTime.Today.ToString("MM/dd/yyyy"),
         cEstatus = 1
     };
