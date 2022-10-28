@@ -115,10 +115,6 @@ public static ClienteSdk BuscarClientePorCodigo(string clienteCodigo)
 ///     Busca todos los clientes.
 /// </summary>
 /// <returns>La lista de clientes.</returns>
-/// <summary>
-///     Busca todos los clientes.
-/// </summary>
-/// <returns>La lista de clientes.</returns>
 public static List<ClienteSdk> BuscarClientes()
 {
     var clientesList = new List<ClienteSdk>();
