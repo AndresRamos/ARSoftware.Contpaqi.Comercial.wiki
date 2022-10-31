@@ -197,31 +197,32 @@ public static List<DocumentoSdk> BuscarDocumentosPorFiltro(DateTime fechaInicio,
 ## Buscar siguiente folio
 ```csharp
 /// <summary>
-///     Busca el siguiente folio del concepto.
+///     Busca el siguiente serie y folio del concepto.
 /// </summary>
-/// <param name="codigoConcepto">El concepto de documento.</param>
-/// <returns>La llave con el siguite serie y folio.</returns>
+/// <param name="codigoConcepto">El codigo del concepto de documento.</param>
+/// <returns>La llave con el siguiente serie y folio.</returns>
 public static tLlaveDoc BuscarSiguienteSerieYFolio(string codigoConcepto)
 {
     // Declarar variables a asignar por el SDK
-    double folio = 0;
-    var serie = new StringBuilder();
+    double folioBd = 0;
+    var serieBd = new StringBuilder();
 
     // Buscar el siguiente folio
-    ComercialSdk.fSiguienteFolio(codigoConcepto, serie, ref folio).TirarSiEsError();
+    ComercialSdk.fSiguienteFolio(codigoConcepto, serieBd, ref folioBd).TirarSiEsError();
 
     // Instanciar una llave y asignar los datos asignados por el SDK
     return new tLlaveDoc
     {
         aCodConcepto = codigoConcepto,
-        aSerie = serie.ToString(),
-        aFolio = folio
+        aSerie = serieBd.ToString(),
+        aFolio = folioBd
     };
 }
 ```
 
 ## Crear documento
 ```csharp
+
 /// <summary>
 ///     Crea un documento nuevo.
 /// </summary>
@@ -229,10 +230,7 @@ public static tLlaveDoc BuscarSiguienteSerieYFolio(string codigoConcepto)
 /// <returns>El id del documento creado.</returns>
 public static int CrearDocumento(DocumentoSdk documento)
 {
-    // Buscar concepto
     ConceptoSdk concepto = ConceptoSdk.BuscarConceptoPorId(documento.ConceptoId);
-
-    // Buscar cliente
     ClienteSdk cliente = ClienteSdk.BuscarClientePorId(documento.ClienteId);
 
     // Instanciar un documento con la estructura tDocumento del SDK
@@ -266,7 +264,7 @@ public static int CrearDocumento(DocumentoSdk documento)
 ## Crear documento de cargo o abono
 ```csharp
 /// <summary>
-///     Crea un documento de cargo o abono
+///     Crea un documento de cargo o abono.
 /// </summary>
 /// <param name="documento">El documento a crear.</param>
 /// <returns>El id del documento creado.</returns>
@@ -295,8 +293,8 @@ public static int CrearDocumentoCargoAbono(DocumentoSdk documento)
     // Buscar el id del documento.
     var idBd = new StringBuilder(3000);
     ComercialSdk.fLeeDatoDocumento("CIDDOCUMENTO", idBd, 3000).TirarSiEsError();
-
     int nuevoDocumentoId = int.Parse(idBd.ToString());
+
     documento.Id = nuevoDocumentoId;
 
     // Actualizar los datos extra que no son parte de la estructura tDocumento
@@ -306,10 +304,10 @@ public static int CrearDocumentoCargoAbono(DocumentoSdk documento)
 }
 ```
 
-# Actualizar documentos
+# Actualizar documento
 ```csharp
 /// <summary>
-/// Actualiza los datos de un documento.
+///     Actualiza los datos de un documento.
 /// </summary>
 /// <param name="documento">Documento con los datos a actualizar.</param>
 public static void ActualizarDocumento(DocumentoSdk documento)
@@ -337,11 +335,11 @@ public static void ActualizarDocumento(DocumentoSdk documento)
 /// <param name="documento">El documento a eliminar.</param>
 public static void EliminarDocumento(DocumentoSdk documento)
 {
-   // Buscar el documento
-   // Si el documento existe el SDK se posiciona en el registro
-   ComercialSdk.fBuscarIdDocumento(documento.Id).TirarSiEsError();
+    // Buscar el documento
+    // Si el documento existe el SDK se posiciona en el registro
+    ComercialSdk.fBuscarIdDocumento(documento.Id).TirarSiEsError();
 
-   // Eliminar el documento
-   ComercialSdk.fBorraDocumento().TirarSiEsError();
+    // Eliminar el documento
+    ComercialSdk.fBorraDocumento().TirarSiEsError();
 }
 ```
