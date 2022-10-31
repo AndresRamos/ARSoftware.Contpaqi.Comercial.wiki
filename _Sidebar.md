@@ -9,3 +9,4 @@
 * [Movimientos](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/wiki/Movimientos)
 * [Saldar documento](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/wiki/Saldar-documento)
 * [Timbrar documento](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/wiki/Timbrar-documento)
+* [Cancelar documento](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/wiki/Cancelar-documento)
