@@ -1,0 +1,294 @@
+# Buscar Documentos
+
+## Modelo
+```csharp
+/// <summary>
+///     Tabla admDocumentos – Tabla de Documentos
+/// </summary>
+public class DocumentoSdk
+{
+    /// <summary>
+    ///     Campo CIDDOCUMENTO - Identificador del documento.
+    /// </summary>
+    public int Id { get; set; }
+
+    /// <summary>
+    ///     Campo CIDCONCEPTODOCUMENTO - Identificador del concepto del documento.
+    /// </summary>
+    public int ConceptoId { get; set; }
+
+    /// <summary>
+    ///     Campo CSERIEDOCUMENTO - Serie del documento.
+    /// </summary>
+    public string Serie { get; set; }
+
+    /// <summary>
+    ///     Campo CFOLIO - Folio del documento.
+    /// </summary>
+    public double Folio { get; set; }
+
+    /// <summary>
+    ///     Campo CFECHA - Fecha del documento.
+    /// </summary>
+    public DateTime Fecha { get; set; }
+
+    /// <summary>
+    ///     Campo CIDCLIENTEPROVEEDOR - Identificador del cliente o proveedor del documento.
+    /// </summary>
+    public int ClienteId { get; set; }
+
+    /// <summary>
+    ///     Campo CREFERENCIA - Referencia del documento.
+    /// </summary>
+    public string Referencia { get; set; }
+
+    /// <summary>
+    ///     Campo COBSERVACIONES - Observaciones del documento.
+    /// </summary>
+    public string Observaciones { get; set; }
+
+    /// <summary>
+    ///     Campo CTOTAL - Importe del total de los totales de los movimientos para el documento.
+    /// </summary>
+    public double Total { get; set; }
+
+    public override string ToString()
+    {
+        return
+            $"{Id} - {Fecha:MM/dd/yyyy} - {ConceptoSdk.BuscarConceptoPorId(ConceptoId).Nombre} - {Serie} - {Folio} - ClienteSdk.BuscarClientePorId(ClienteId).RazonSocial} - {Total:C}";
+    }
+}
+```
+
+## Leer datos del documentos
+```csharp
+/// <summary>
+///     Lee los datos del documento donde el SDK esta posicionado.
+/// </summary>
+/// <returns>Regresa un documento con los sus datos asignados.</returns>
+private static DocumentoSdk LeerDatosDocumento()
+{
+    // Declarar variables a leer de la base de datos
+    var idBd = new StringBuilder(3000);
+    var conceptoIdBd = new StringBuilder(3000);
+    var serieBd = new StringBuilder(3000);
+    var folioBd = new StringBuilder(3000);
+    var fechaBd = new StringBuilder(3000);
+    var clienteIdBd = new StringBuilder(3000);
+    var referenciaBd = new StringBuilder(3000);
+    var observacionesBd = new StringBuilder(3000);
+    var totalBd = new StringBuilder(3000);
+
+    // Leer los datos del registro donde el SDK esta posicionado
+    ComercialSdk.fLeeDatoDocumento("CIDDOCUMENTO", idBd, 3000).TirarSiEsError();
+    ComercialSdk.fLeeDatoDocumento("CIDCONCEPTODOCUMENTO", conceptoIdBd, 3000).TirarSiEsError();
+    ComercialSdk.fLeeDatoDocumento("CSERIEDOCUMENTO", serieBd, 3000).TirarSiEsError();
+    ComercialSdk.fLeeDatoDocumento("CFOLIO", folioBd, 3000).TirarSiEsError();
+    ComercialSdk.fLeeDatoDocumento("CFECHA", fechaBd, 3000).TirarSiEsError();
+    ComercialSdk.fLeeDatoDocumento("CIDCLIENTEPROVEEDOR", clienteIdBd, 3000).TirarSiEsError();
+    ComercialSdk.fLeeDatoDocumento("CREFERENCIA", referenciaBd, 3000).TirarSiEsError();
+    ComercialSdk.fLeeDatoDocumento("COBSERVACIONES", observacionesBd, 3000).TirarSiEsError();
+    ComercialSdk.fLeeDatoDocumento("CTOTAL", totalBd, 3000).TirarSiEsError();
+
+    // Instanciar un documento y asignar los datos de la base de datos
+    return new DocumentoSdk
+    {
+        Id = int.Parse(idBd.ToString()),
+        ConceptoId = int.Parse(conceptoIdBd.ToString()),
+        Serie = serieBd.ToString(),
+        Folio = double.Parse(folioBd.ToString()),
+        Fecha = DateTime.ParseExact(fechaBd.ToString(), "MM/dd/yyyy HH:mm:ss:fff", null),
+        ClienteId = int.Parse(clienteIdBd.ToString()),
+        Referencia = referenciaBd.ToString(),
+        Observaciones = observacionesBd.ToString(),
+        Total = double.Parse(totalBd.ToString())
+    };
+}
+```
+
+## Buscar documento por id
+```csharp
+/// <summary>
+///     Buscar un documento por id.
+/// </summary>
+/// <param name="documentoId">El id del documento a buscar.</param>
+/// <returns>El documento a buscar.</returns>
+public static DocumentoSdk BuscarDocumentoPorId(int documentoId)
+{
+    // Buscar documento por id
+    // Si el documento existe el SDK se posiciona en el registro
+    ComercialSdk.fBuscarIdDocumento(documentoId).TirarSiEsError();
+
+    // Leer los datos del registro donde el SDK esta posicionado
+    return LeerDatosDocumento();
+}
+```
+
+## Buscar documento por llave
+```csharp
+/// <summary>
+///     Busca un documento por llave.
+/// </summary>
+/// <param name="codigoConcepto">El codigo de concepto del documento a buscar.</param>
+/// <param name="serie">La serie del documento a buscar.</param>
+/// <param name="folio">El folio del documento a buscar.</param>
+/// <returns>El documento a buscar.</returns>
+public static DocumentoSdk BuscarPorLlave(string codigoConcepto, string serie, string folio)
+{
+    // Buscar el documento por llave
+    // Si el documento existe el SDK se posiciona en el registro
+    ComercialSdk.fBuscarDocumento(codigoConcepto, serie, folio).TirarSiEsError();
+
+    // Leer los datos del registro donde el SDK esta posicionado
+    return LeerDatosDocumento();
+}
+```
+
+## Buscar documento por filtro
+```csharp
+/// <summary>
+///     Busca los documentos de cliente que cumplan con el filtro proporcionado.
+/// </summary>
+/// <param name="fechaInicio">Fecha de inicio.</param>
+/// <param name="fechaFin">Fecha fin.</param>
+/// <param name="codigoConcepto">Codigo del concepto de documento.</param>
+/// <param name="codigoClienteProveedor">Codigo del cliente.</param>
+/// <returns>Lisa de documentos con sus datos asignados.</returns>
+public static List<DocumentoSdk> BuscarPorFiltro(DateTime fechaInicio, DateTime fechaFin, string codigoConcepto,
+                                                 string codigoClienteProveedor)
+{
+    var documentos = new List<DocumentoSdk>();
+
+    // Filtrar documentos
+    ComercialSdk.fSetFiltroDocumento(fechaInicio.ToString("MM/dd/yyyy"), fechaFin.ToString("MM/dd/yyyy"), codigoConcepto,
+            codigoClienteProveedor)
+        .TirarSiEsError();
+
+    // Leer los datos del registro donde el SDK esta posicionado
+    ComercialSdk.fPosPrimerDocumento().TirarSiEsError();
+
+    // Leer los datos
+    documentos.Add(LeerDatosDocumento());
+
+    // Crear un loop y posicionar el SDK en el siguiente registro
+    while (ComercialSdk.fPosSiguienteDocumento() == SdkConstantes.CodigoExito)
+    {
+        // Leer los datos del registro donde el SDK esta posicionado
+        documentos.Add(LeerDatosDocumento());
+
+        // Checar si el SDK esta posicionado en el ultimo registro
+        // Si el SDK esta posicionado en el ultimo registro salir del loop
+        if (ComercialSdk.fPosEOF() == 1)
+            break;
+    }
+
+    return documentos;
+}
+```
+
+# Crear documento
+```csharp
+/// <summary>
+///     Crea un documento nuevo.
+/// </summary>
+/// <param name="documento">El documento a crear.</param>
+/// <returns>El id del documento creado.</returns>
+public static int CrearDocumento(DocumentoSdk documento)
+{
+    // Buscar concepto
+    ConceptoSdk concepto = ConceptoSdk.BuscarConceptoPorId(documento.ConceptoId);
+
+    // Buscar cliente
+    ClienteSdk cliente = ClienteSdk.BuscarClientePorId(documento.ClienteId);
+
+    // Instanciar un documento con la estructura tDocumento del SDK
+    var nuevoDocumento = new tDocumento
+    {
+        aCodConcepto = concepto.Codigo,
+        aSerie = documento.Serie,
+        aFolio = documento.Folio,
+        aFecha = documento.Fecha.ToString("MM/dd/yyyy"),
+        aCodigoCteProv = cliente.Codigo,
+        aNumMoneda = 1,
+        aTipoCambio = 1,
+        aReferencia = documento.Referencia
+    };
+
+    // Declarar una variable donde se asignara el id del documento nuevo
+    var nuevoDocumentoId = 0;
+
+    // Crear documento nuevo
+    ComercialSdk.fAltaDocumento(ref nuevoDocumentoId, ref nuevoDocumento).TirarSiEsError();
+
+    documento.Id = nuevoDocumentoId;
+
+    // Editar los datos extrar que no son parte de la estructura tDocumento
+    ActualizarDocumento(documento);
+
+    return nuevoDocumentoId;
+}
+```
+
+## Buscar siguiente folio
+```csharp
+/// <summary>
+///     Busca el siguiente folio del concepto.
+/// </summary>
+/// <param name="codigoConcepto">El concepto de documento.</param>
+/// <returns>La llave con el siguite serie y folio.</returns>
+public static tLlaveDoc BuscarSiguienteSerieYFolio(string codigoConcepto)
+{
+    // Declarar variables a asignar por el SDK
+    double folio = 0;
+    var serie = new StringBuilder();
+
+    // Buscar el siguiente folio
+    ComercialSdk.fSiguienteFolio(codigoConcepto, serie, ref folio).TirarSiEsError();
+
+    // Instanciar una llave y asignar los datos asignados por el SDK
+    return new tLlaveDoc
+    {
+        aCodConcepto = codigoConcepto,
+        aSerie = serie.ToString(),
+        aFolio = folio
+    };
+}
+```
+
+# Actualizar documentos
+```csharp
+/// <summary>
+/// Actualiza los datos de un documento.
+/// </summary>
+/// <param name="documento">Documento con los datos a actualizar.</param>
+public static void ActualizarDocumento(DocumentoSdk documento)
+{
+    // Posicionar el SDK en documento creado
+    ComercialSdk.fBuscarIdDocumento(documento.Id).TirarSiEsError();
+
+    // Activar el modo de edicion
+    ComercialSdk.fEditarDocumento().TirarSiEsError();
+
+    // Actualizar los campos del registro donde el SDK esta posicionado
+    ComercialSdk.fSetDatoDocumento("COBSERVACIONES", documento.Observaciones).TirarSiEsError();
+
+    // Guardar los cambios realizados al registro
+    ComercialSdk.fGuardaDocumento().TirarSiEsError();
+}
+```
+
+# Eliminar documento
+```csharp
+/// <summary>
+///     Elimina un documento.
+/// </summary>
+/// <param name="documento">El documento a eliminar.</param>
+public static void EliminarDocumento(DocumentoSdk documento)
+{
+    // Posicionar el SDK en el documento a eliminar
+    ComercialSdk.fBuscarIdDocumento(documento.Id).TirarSiEsError();
+
+    // Eliminar el documento
+    ComercialSdk.fBorraDocumento().TirarSiEsError();
+}
+```
