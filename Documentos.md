@@ -279,7 +279,8 @@ public static int CrearDocumentoCargoAbono(DocumentoSdk documento)
         aCodigoCteProv = cliente.Codigo,
         aNumMoneda = 1,
         aTipoCambio = 1,
-        aReferencia = documento.Referencia
+        aReferencia = documento.Referencia,
+        aImporte = documento.Total
     };
 
     // Crear documento de cargo o abono
