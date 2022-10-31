@@ -2,55 +2,55 @@
 
 ## Modelo
 ```csharp
-/// <summary>
-///     Tabla admMovimientos – Tabla de Movimientos
-/// </summary>
-public class MovimientoSdk
-{
-    /// <summary>
-    ///     Campo CIDMOVIMIENTO - Identificador del movimiento.
-    /// </summary>
-    public int Id { get; set; }
+// <summary>
+//     Tabla admMovimientos – Tabla de Movimientos
+// </summary>
+ublic sealed class MovimientoSdk
 
-    /// <summary>
-    ///     Campo CIDDOCUMENTO - Identificador del documento dueño del movimiento.
-    /// </summary>
-    public int DocumentoId { get; set; }
+   /// <summary>
+   ///     Campo CIDMOVIMIENTO - Identificador del movimiento.
+   /// </summary>
+   public int Id { get; set; }
 
-    /// <summary>
-    ///     Campo CIDPRODUCTO - Identificador del producto del movimiento
-    /// </summary>
-    public int ProductoId { get; set; }
+   /// <summary>
+   ///     Campo CIDDOCUMENTO - Identificador del documento dueño del movimiento.
+   /// </summary>
+   public int DocumentoId { get; set; }
 
-    /// <summary>
-    ///     Campo CUNIDADES - Cantidad de unidad base del movimiento.
-    /// </summary>
-    public double Unidades { get; set; }
+   /// <summary>
+   ///     Campo CIDPRODUCTO - Identificador del producto del movimiento
+   /// </summary>
+   public int ProductoId { get; set; }
 
-    /// <summary>
-    ///     Campo CPRECIO - Precio del producto.
-    /// </summary>
-    public double Precio { get; set; }
+   /// <summary>
+   ///     Campo CUNIDADES - Cantidad de unidad base del movimiento.
+   /// </summary>
+   public double Unidades { get; set; }
 
-    /// <summary>
-    ///     Campo CREFERENCIA - Referencia del movimiento.
-    /// </summary>
-    public string Referencia { get; set; }
+   /// <summary>
+   ///     Campo CPRECIO - Precio del producto.
+   /// </summary>
+   public double Precio { get; set; }
 
-    /// <summary>
-    ///     Campo COBSERVAMOV - Observaciones del movimiento.
-    /// </summary>
-    public string Observaciones { get; set; }
+   /// <summary>
+   ///     Campo CREFERENCIA - Referencia del movimiento.
+   /// </summary>
+   public string Referencia { get; set; }
 
-    /// <summary>
-    ///     Campo CTOTAL - Importe del total del movimiento.
-    /// </summary>
-    public double Total { get; set; }
+   /// <summary>
+   ///     Campo COBSERVAMOV - Observaciones del movimiento.
+   /// </summary>
+   public string Observaciones { get; set; }
 
-    public override string ToString()
-    {
-        return $"{Id} - {ProductoSdk.BuscarProductoPorId(ProductoId).Nombre} - {Unidades} - {Precio} - {Total:C}";
-    }
+   /// <summary>
+   ///     Campo CTOTAL - Importe del total del movimiento.
+   /// </summary>
+   public double Total { get; set; }
+
+   public override string ToString()
+   {
+       return $"{Id} - {ProductoSdk.BuscarProductoPorId(ProductoId).Nombre} - {Unidades} - {Precio} - {Total:C}";
+   }
 }
 ```
 
@@ -100,7 +100,7 @@ private static MovimientoSdk LeerDatosMovimiento()
 ## Buscar movimiento por id
 ```csharp
 /// <summary>
-///     Busca un movimientos por id.
+///     Busca un movimiento por id.
 /// </summary>
 /// <param name="movimientoId">El id del movimiento a buscar.</param>
 /// <returns>Un movimiento con sus datos asignados.</returns>
@@ -126,6 +126,9 @@ public static List<MovimientoSdk> BuscarMovimientosPorFiltro(int documentoId)
 {
     var movimientosList = new List<MovimientoSdk>();
 
+    // Cancelar filtro
+    ComercialSdk.fCancelaFiltroMovimiento().TirarSiEsError();
+
     // Filtrar movimientos
     ComercialSdk.fSetFiltroMovimiento(documentoId).TirarSiEsError();
 
@@ -147,12 +150,16 @@ public static List<MovimientoSdk> BuscarMovimientosPorFiltro(int documentoId)
             break;
     }
 
+    // Cancelar filtro
+    ComercialSdk.fCancelaFiltroMovimiento().TirarSiEsError();
+
     return movimientosList;
 }
 ```
 
 # Crear movimiento
 ```csharp
+
 /// <summary>
 ///     Crea un nuevo movimiento.
 /// </summary>
