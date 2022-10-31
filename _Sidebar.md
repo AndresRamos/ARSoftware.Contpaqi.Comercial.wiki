@@ -7,3 +7,4 @@
 * [Productos y servicios](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/wiki/Productos-y-servicios)
 * [Documentos](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/wiki/Documentos)
 * [Movimientos](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/wiki/Movimientos)
+* [Saldar documento](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial/wiki/Saldar-documento)
