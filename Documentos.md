@@ -187,6 +187,34 @@ public static List<DocumentoSdk> BuscarPorFiltro(DateTime fechaInicio, DateTime 
 ```
 
 # Crear documento
+
+## Buscar siguiente folio
+```csharp
+/// <summary>
+///     Busca el siguiente folio del concepto.
+/// </summary>
+/// <param name="codigoConcepto">El concepto de documento.</param>
+/// <returns>La llave con el siguite serie y folio.</returns>
+public static tLlaveDoc BuscarSiguienteSerieYFolio(string codigoConcepto)
+{
+    // Declarar variables a asignar por el SDK
+    double folio = 0;
+    var serie = new StringBuilder();
+
+    // Buscar el siguiente folio
+    ComercialSdk.fSiguienteFolio(codigoConcepto, serie, ref folio).TirarSiEsError();
+
+    // Instanciar una llave y asignar los datos asignados por el SDK
+    return new tLlaveDoc
+    {
+        aCodConcepto = codigoConcepto,
+        aSerie = serie.ToString(),
+        aFolio = folio
+    };
+}
+```
+
+## Crear documento
 ```csharp
 /// <summary>
 ///     Crea un documento nuevo.
@@ -222,36 +250,52 @@ public static int CrearDocumento(DocumentoSdk documento)
 
     documento.Id = nuevoDocumentoId;
 
-    // Editar los datos extrar que no son parte de la estructura tDocumento
+    // Editar los datos extra que no son parte de la estructura tDocumento
     ActualizarDocumento(documento);
 
     return nuevoDocumentoId;
 }
 ```
 
-## Buscar siguiente folio
+## Crear documento de cargo o abono
 ```csharp
 /// <summary>
-///     Busca el siguiente folio del concepto.
+///     Crea un documento de cargo o abono
 /// </summary>
-/// <param name="codigoConcepto">El concepto de documento.</param>
-/// <returns>La llave con el siguite serie y folio.</returns>
-public static tLlaveDoc BuscarSiguienteSerieYFolio(string codigoConcepto)
+/// <param name="documento">El documento a crear.</param>
+/// <returns>El id del documento creado.</returns>
+public static int CrearDocumentoCargoAbono(DocumentoSdk documento)
 {
-    // Declarar variables a asignar por el SDK
-    double folio = 0;
-    var serie = new StringBuilder();
+    ConceptoSdk concepto = ConceptoSdk.BuscarConceptoPorId(documento.ConceptoId);
+    ClienteSdk cliente = ClienteSdk.BuscarClientePorId(documento.ClienteId);
 
-    // Buscar el siguiente folio
-    ComercialSdk.fSiguienteFolio(codigoConcepto, serie, ref folio).TirarSiEsError();
-
-    // Instanciar una llave y asignar los datos asignados por el SDK
-    return new tLlaveDoc
+    // Instanciar un documento con la estructura tDocumento del SDK
+    var nuevoDocumento = new tDocumento
     {
-        aCodConcepto = codigoConcepto,
-        aSerie = serie.ToString(),
-        aFolio = folio
+        aCodConcepto = concepto.Codigo,
+        aSerie = documento.Serie,
+        aFolio = documento.Folio,
+        aFecha = documento.Fecha.ToString("MM/dd/yyyy"),
+        aCodigoCteProv = cliente.Codigo,
+        aNumMoneda = 1,
+        aTipoCambio = 1,
+        aReferencia = documento.Referencia
     };
+
+    // Crear documento de cargo o abono
+    ComercialSdk.fAltaDocumentoCargoAbono(ref nuevoDocumento).TirarSiEsError();
+
+    // Buscar el id del documento.
+    var idBd = new StringBuilder(3000);
+    ComercialSdk.fLeeDatoDocumento("CIDDOCUMENTO", idBd, 3000).TirarSiEsError();
+
+    int nuevoDocumentoId = int.Parse(idBd.ToString());
+    documento.Id = nuevoDocumentoId;
+
+    // Actualizar los datos extra que no son parte de la estructura tDocumento
+    ActualizarDocumento(documento);
+
+    return nuevoDocumentoId;
 }
 ```
 
