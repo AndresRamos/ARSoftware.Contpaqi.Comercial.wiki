@@ -263,7 +263,8 @@ public static tLlaveDoc BuscarSiguienteSerieYFolio(string codigoConcepto)
 /// <param name="documento">Documento con los datos a actualizar.</param>
 public static void ActualizarDocumento(DocumentoSdk documento)
 {
-    // Posicionar el SDK en documento creado
+    // Buscar el documento
+    // Si el documento existe el SDK se posiciona en el registro
     ComercialSdk.fBuscarIdDocumento(documento.Id).TirarSiEsError();
 
     // Activar el modo de edicion
@@ -285,10 +286,11 @@ public static void ActualizarDocumento(DocumentoSdk documento)
 /// <param name="documento">El documento a eliminar.</param>
 public static void EliminarDocumento(DocumentoSdk documento)
 {
-    // Posicionar el SDK en el documento a eliminar
-    ComercialSdk.fBuscarIdDocumento(documento.Id).TirarSiEsError();
+   // Buscar el documento
+   // Si el documento existe el SDK se posiciona en el registro
+   ComercialSdk.fBuscarIdDocumento(documento.Id).TirarSiEsError();
 
-    // Eliminar el documento
-    ComercialSdk.fBorraDocumento().TirarSiEsError();
+   // Eliminar el documento
+   ComercialSdk.fBorraDocumento().TirarSiEsError();
 }
 ```
