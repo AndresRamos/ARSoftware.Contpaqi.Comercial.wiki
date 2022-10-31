@@ -5,7 +5,7 @@
 /// <summary>
 ///     Tabla admDocumentos – Tabla de Documentos
 /// </summary>
-public class DocumentoSdk
+public sealed class DocumentoSdk
 {
     /// <summary>
     ///     Campo CIDDOCUMENTO - Identificador del documento.
@@ -55,7 +55,7 @@ public class DocumentoSdk
     public override string ToString()
     {
         return
-            $"{Id} - {Fecha:MM/dd/yyyy} - {ConceptoSdk.BuscarConceptoPorId(ConceptoId).Nombre} - {Serie} - {Folio} - ClienteSdk.BuscarClientePorId(ClienteId).RazonSocial} - {Total:C}";
+            $"{Id} - {Fecha:MM/dd/yyyy} - {ConceptoSdk.BuscarConceptoPorId(ConceptoId).Nombre} - {Serie} - {Folio} - {ClienteSdk.BuscarClientePorId(ClienteId).RazonSocial} - {Total:C}";
     }
 }
 ```
@@ -65,7 +65,7 @@ public class DocumentoSdk
 /// <summary>
 ///     Lee los datos del documento donde el SDK esta posicionado.
 /// </summary>
-/// <returns>Regresa un documento con los sus datos asignados.</returns>
+/// <returns>Un documento con los sus datos asignados.</returns>
 private static DocumentoSdk LeerDatosDocumento()
 {
     // Declarar variables a leer de la base de datos
@@ -109,13 +109,13 @@ private static DocumentoSdk LeerDatosDocumento()
 ## Buscar documento por id
 ```csharp
 /// <summary>
-///     Buscar un documento por id.
+///     Busca un documento por id.
 /// </summary>
 /// <param name="documentoId">El id del documento a buscar.</param>
 /// <returns>El documento a buscar.</returns>
 public static DocumentoSdk BuscarDocumentoPorId(int documentoId)
 {
-    // Buscar documento por id
+    // Buscar el documento por id
     // Si el documento existe el SDK se posiciona en el registro
     ComercialSdk.fBuscarIdDocumento(documentoId).TirarSiEsError();
 
@@ -133,7 +133,7 @@ public static DocumentoSdk BuscarDocumentoPorId(int documentoId)
 /// <param name="serie">La serie del documento a buscar.</param>
 /// <param name="folio">El folio del documento a buscar.</param>
 /// <returns>El documento a buscar.</returns>
-public static DocumentoSdk BuscarPorLlave(string codigoConcepto, string serie, string folio)
+public static DocumentoSdk BuscarDocumentoPorLlave(string codigoConcepto, string serie, string folio)
 {
     // Buscar el documento por llave
     // Si el documento existe el SDK se posiciona en el registro
@@ -147,34 +147,37 @@ public static DocumentoSdk BuscarPorLlave(string codigoConcepto, string serie, s
 ## Buscar documento por filtro
 ```csharp
 /// <summary>
-///     Busca los documentos de cliente que cumplan con el filtro proporcionado.
+///     Filtra y busca los documentos de un cliente.
 /// </summary>
 /// <param name="fechaInicio">Fecha de inicio.</param>
 /// <param name="fechaFin">Fecha fin.</param>
 /// <param name="codigoConcepto">Codigo del concepto de documento.</param>
 /// <param name="codigoClienteProveedor">Codigo del cliente.</param>
-/// <returns>Lisa de documentos con sus datos asignados.</returns>
-public static List<DocumentoSdk> BuscarPorFiltro(DateTime fechaInicio, DateTime fechaFin, string codigoConcepto,
-                                                 string codigoClienteProveedor)
+/// <returns>Lista de documentos con sus datos asignados.</returns>
+public static List<DocumentoSdk> BuscarDocumentosPorFiltro(DateTime fechaInicio, DateTime fechaFin, string codigoConcepto,
+                                                           string codigoClienteProveedor)
 {
-    var documentos = new List<DocumentoSdk>();
+    var documentosList = new List<DocumentoSdk>();
+
+    // Cancelar filtro
+    ComercialSdk.fCancelaFiltroDocumento().TirarSiEsError();
 
     // Filtrar documentos
     ComercialSdk.fSetFiltroDocumento(fechaInicio.ToString("MM/dd/yyyy"), fechaFin.ToString("MM/dd/yyyy"), codigoConcepto,
             codigoClienteProveedor)
         .TirarSiEsError();
 
-    // Leer los datos del registro donde el SDK esta posicionado
+    // Posicionar el SDK en el primer registro
     ComercialSdk.fPosPrimerDocumento().TirarSiEsError();
 
-    // Leer los datos
-    documentos.Add(LeerDatosDocumento());
+    // Leer los datos del registro donde el SDK esta posicionado
+    documentosList.Add(LeerDatosDocumento());
 
     // Crear un loop y posicionar el SDK en el siguiente registro
     while (ComercialSdk.fPosSiguienteDocumento() == SdkConstantes.CodigoExito)
     {
         // Leer los datos del registro donde el SDK esta posicionado
-        documentos.Add(LeerDatosDocumento());
+        documentosList.Add(LeerDatosDocumento());
 
         // Checar si el SDK esta posicionado en el ultimo registro
         // Si el SDK esta posicionado en el ultimo registro salir del loop
@@ -182,7 +185,10 @@ public static List<DocumentoSdk> BuscarPorFiltro(DateTime fechaInicio, DateTime 
             break;
     }
 
-    return documentos;
+    // Cancelar filtro
+    ComercialSdk.fCancelaFiltroDocumento().TirarSiEsError();
+
+    return documentosList;
 }
 ```
 
