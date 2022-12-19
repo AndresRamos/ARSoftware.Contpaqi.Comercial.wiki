@@ -2,6 +2,9 @@
 
 ## Modelo
 ```csharp
+/// <summary>
+///     Tabla admMovimientos – Tabla de Movimientos
+/// </summary>
 public sealed class MovimientoSdk
 {
     /// <summary>
@@ -156,7 +159,6 @@ public static List<MovimientoSdk> BuscarMovimientosPorFiltro(int documentoId)
 
 # Crear movimiento
 ```csharp
-
 /// <summary>
 ///     Crea un nuevo movimiento.
 /// </summary>
@@ -184,7 +186,7 @@ public static int CrearMovimiento(MovimientoSdk movimiento)
 
     movimiento.Id = nuevoMovimientoId;
 
-    // Editar los datos extrar que no son parte de la estructura tMovimiento
+    // Editar los datos extras que no son parte de la estructura tMovimiento
     ActualizarMovimiento(movimiento);
 
     return nuevoMovimientoId;
@@ -203,8 +205,8 @@ public static void ActualizarMovimiento(MovimientoSdk movimiento)
     // Si el movimiento existe el SDK se posiciona en el registro
     ComercialSdk.fBuscarIdMovimiento(movimiento.Id).TirarSiEsError();
 
-    // Activar el modo de edicion
-    ComercialSdk.fEditarMovimiento();
+    // Activar el modo de edición
+    ComercialSdk.fEditarMovimiento().TirarSiEsError();;
 
     // Actualizar los campos del registro donde el SDK esta posicionado
     ComercialSdk.fSetDatoMovimiento("COBSERVAMOV", movimiento.Observaciones).TirarSiEsError();
