@@ -97,7 +97,7 @@ private static DocumentoSdk LeerDatosDocumento()
         ConceptoId = int.Parse(conceptoIdBd.ToString()),
         Serie = serieBd.ToString(),
         Folio = double.Parse(folioBd.ToString()),
-        Fecha = DateTime.ParseExact(fechaBd.ToString(), "MM/dd/yyyy HH:mm:ss:fff", null),
+        Fecha = DateTime.ParseExact(fechaBd.ToString(), FormatosFechaSdk.Comercial, null),
         ClienteId = int.Parse(clienteIdBd.ToString()),
         Referencia = referenciaBd.ToString(),
         Observaciones = observacionesBd.ToString(),
@@ -129,7 +129,7 @@ public static DocumentoSdk BuscarDocumentoPorId(int documentoId)
 /// <summary>
 ///     Busca un documento por llave.
 /// </summary>
-/// <param name="codigoConcepto">El codigo de concepto del documento a buscar.</param>
+/// <param name="codigoConcepto">El código de concepto del documento a buscar.</param>
 /// <param name="serie">La serie del documento a buscar.</param>
 /// <param name="folio">El folio del documento a buscar.</param>
 /// <returns>El documento a buscar.</returns>
@@ -151,10 +151,12 @@ public static DocumentoSdk BuscarDocumentoPorLlave(string codigoConcepto, string
 /// </summary>
 /// <param name="fechaInicio">Fecha de inicio.</param>
 /// <param name="fechaFin">Fecha fin.</param>
-/// <param name="codigoConcepto">Codigo del concepto de documento.</param>
-/// <param name="codigoClienteProveedor">Codigo del cliente.</param>
+/// <param name="codigoConcepto">Código del concepto de documento.</param>
+/// <param name="codigoClienteProveedor">Código del cliente.</param>
 /// <returns>Lista de documentos con sus datos asignados.</returns>
-public static List<DocumentoSdk> BuscarDocumentosPorFiltro(DateTime fechaInicio, DateTime fechaFin, string codigoConcepto,
+public static List<DocumentoSdk> BuscarDocumentosPorFiltro(DateTime fechaInicio,
+                                                           DateTime fechaFin,
+                                                           string codigoConcepto,
                                                            string codigoClienteProveedor)
 {
     var documentosList = new List<DocumentoSdk>();
@@ -163,7 +165,9 @@ public static List<DocumentoSdk> BuscarDocumentosPorFiltro(DateTime fechaInicio,
     ComercialSdk.fCancelaFiltroDocumento().TirarSiEsError();
 
     // Filtrar documentos
-    ComercialSdk.fSetFiltroDocumento(fechaInicio.ToString("MM/dd/yyyy"), fechaFin.ToString("MM/dd/yyyy"), codigoConcepto,
+    ComercialSdk.fSetFiltroDocumento(fechaInicio.ToString(FormatosFechaSdk.Fecha),
+            fechaFin.ToString(FormatosFechaSdk.Fecha),
+            codigoConcepto,
             codigoClienteProveedor)
         .TirarSiEsError();
 
@@ -199,7 +203,7 @@ public static List<DocumentoSdk> BuscarDocumentosPorFiltro(DateTime fechaInicio,
 /// <summary>
 ///     Busca el siguiente serie y folio del concepto.
 /// </summary>
-/// <param name="codigoConcepto">El codigo del concepto de documento.</param>
+/// <param name="codigoConcepto">El código del concepto de documento.</param>
 /// <returns>La llave con el siguiente serie y folio.</returns>
 public static tLlaveDoc BuscarSiguienteSerieYFolio(string codigoConcepto)
 {
@@ -211,18 +215,12 @@ public static tLlaveDoc BuscarSiguienteSerieYFolio(string codigoConcepto)
     ComercialSdk.fSiguienteFolio(codigoConcepto, serieBd, ref folioBd).TirarSiEsError();
 
     // Instanciar una llave y asignar los datos asignados por el SDK
-    return new tLlaveDoc
-    {
-        aCodConcepto = codigoConcepto,
-        aSerie = serieBd.ToString(),
-        aFolio = folioBd
-    };
+    return new tLlaveDoc { aCodConcepto = codigoConcepto, aSerie = serieBd.ToString(), aFolio = folioBd };
 }
 ```
 
 ## Crear documento
 ```csharp
-
 /// <summary>
 ///     Crea un documento nuevo.
 /// </summary>
@@ -239,7 +237,7 @@ public static int CrearDocumento(DocumentoSdk documento)
         aCodConcepto = concepto.Codigo,
         aSerie = documento.Serie,
         aFolio = documento.Folio,
-        aFecha = documento.Fecha.ToString("MM/dd/yyyy"),
+        aFecha = documento.Fecha.ToString(FormatosFechaSdk.Fecha),
         aCodigoCteProv = cliente.Codigo,
         aNumMoneda = 1,
         aTipoCambio = 1,
@@ -279,7 +277,7 @@ public static int CrearDocumentoCargoAbono(DocumentoSdk documento)
         aCodConcepto = concepto.Codigo,
         aSerie = documento.Serie,
         aFolio = documento.Folio,
-        aFecha = documento.Fecha.ToString("MM/dd/yyyy"),
+        aFecha = documento.Fecha.ToString(FormatosFechaSdk.Fecha),
         aCodigoCteProv = cliente.Codigo,
         aNumMoneda = 1,
         aTipoCambio = 1,
@@ -316,7 +314,7 @@ public static void ActualizarDocumento(DocumentoSdk documento)
     // Si el documento existe el SDK se posiciona en el registro
     ComercialSdk.fBuscarIdDocumento(documento.Id).TirarSiEsError();
 
-    // Activar el modo de edicion
+    // Activar el modo de edición
     ComercialSdk.fEditarDocumento().TirarSiEsError();
 
     // Actualizar los campos del registro donde el SDK esta posicionado
