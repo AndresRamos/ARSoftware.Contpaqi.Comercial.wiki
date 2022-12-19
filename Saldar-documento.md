@@ -8,6 +8,7 @@
 /// <param name="fecha">La fecha en que se va a aplicar el pago.</param>
 public static void SaldarDocumento(tLlaveDoc documentoAPagar, tLlaveDoc documentoPago, double importe, DateTime fecha)
 {
-    ComercialSdk.fSaldarDocumento(ref documentoAPagar, ref documentoPago, importe, 1, fecha.ToString("MM/dd/yyyy")).TirarSiEsError();
+    ComercialSdk.fSaldarDocumento(ref documentoAPagar, ref documentoPago, importe, 1, fecha.ToString(FormatosFechaSdk.Fecha)
+        .TirarSiEsError();
 }
 ```
