@@ -35,38 +35,55 @@ Directory.SetCurrentDirectory(@"C:\Program Files (x86)\Compac\COMERCIAL)
 CONTPAQi Comercial guarda la ruta a la carpeta donde se encuentra el SDK en el Windows Registry. Si queremos asignar la ruta de trabajo correctamente podemos ir y buscar esta ruta en `"SOFTWARE\\Computación en Acción, SA CV\\CONTPAQ I COMERCIAL"` y leer el valor del dato `DirectorioBase`.
 
 Ejemplo de cómo establecer el directorio de trabajo actual:
-```csharp
-private const string NombreLlaveRegistroComercial = @"SOFTWARE\\Computación en Acción, SA CV\\CONTPAQ I COMERCIAL";
 
-private static void SetCurrentDirectory()
+```csharp
+/// <summary>
+///     Establece el directorio de trabajo en el directorio donde se encuentra el SDK.
+/// </summary>
+private static void EstablecerElDirectorioDeTrabajo()
 {
-    string lEntrada = GetDirectorioBaseFromRegistry(NombreLlaveRegistroComercial);
-    Directory.SetCurrentDirectory(lEntrada);
+    // Buscar el directorio donde se encuentra el SDK
+    string rutaSdk = BuscarDirectorioDelSdk(LlavesRegistroWindowsSdk.Comercial);
+
+    // Establecer el directorio de trabajo en el directorio donde se encuentra el SDK
+    Directory.SetCurrentDirectory(rutaSdk);
 }
 
-private static string GetDirectorioBaseFromRegistry(string nombreLlaveRegistro)
+/// <summary>
+///     Busca el directorio donde se encuentra el SDK en el registro de Windows.
+/// </summary>
+/// <param name="nombreLlaveRegistro">La llave del registro de Windows.</param>
+/// <returns>La ruta del directorio donde se encuentra el SDK.</returns>
+private static string BuscarDirectorioDelSdk(string nombreLlaveRegistro)
 {
+    // Buscar registro de windows
     RegistryKey registryKey = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry32);
-    RegistryKey keySistema = registryKey.OpenSubKey(nombreLlaveRegistro, false);
 
-    if (keySistema is null)
-        throw new Exception($"No se encontro la llave del registro {nombreLlaveRegistro}");
+    // Buscar la llave de CONTPAQi
+    RegistryKey keySitema = registryKey.OpenSubKey(nombreLlaveRegistro, false);
 
-    object directorioBaseKey = keySistema.GetValue("DirectorioBase");
+    if (keySitema is null)
+        // No se encontró la llave
+        throw new ContpaqiSdkInvalidOperationException($"No se encontró la llave del registro {nombreLlaveRegistro}");
+
+    // Leer el valor del campo DIRECTORIOBASE donde se encuentra la ruta del SDK
+    object directorioBaseKey = keySitema.GetValue(LlavesRegistroWindowsSdk.NombreCampoRutaSdk);
 
     if (directorioBaseKey is null)
-        throw new Exception($"No se encontro el valor del DirectorioBase del registro {nombreLlaveRegistro}");
+        throw new ContpaqiSdkInvalidOperationException(
+            $"No se encontró el valor del campo {LlavesRegistroWindowsSdk.NombreCampoRutaSdk} del registro {nombreLlaveRegistro}");
 
     return directorioBaseKey.ToString();
 }
 ```
 
 Constantes:
-* `NombreLlaveRegistroComercial` - Llave del Registry en Windows que utilizaremos para encontrar la ruta donde se encuentra el SDK.
+* `LlavesRegistroWindowsSdk.Comercial` - Llave del Registry en Windows que utilizaremos para encontrar la ruta donde se encuentra el SDK. 
+   * El valor para Comercial es `@"SOFTWARE\\Computación en Acción, SA CV\\CONTPAQ I COMERCIAL"`
 
 Funciones:
-* `GetDirectorioBaseFromRegistry` - Busca la llave del registro con nombre `NombreLlaveRegistroComercial` y regresa la ruta del directorio donde se encuentra el SDK.
-* `SetCurrentDirectory` - Establece el directorio de trabajo actual de la aplicación en la ruta donde se encuentra el SDK para poder encontrar el archivo del SDK.
+* `BuscarDirectorioDelSdk` - Busca la llave del registro del parametro `nombreLlaveRegistro` y regresa la ruta del directorio donde se encuentra el SDK.
+* `EstablecerElDirectorioDeTrabajo` - Establece el directorio de trabajo actual de la aplicación en la ruta donde se encuentra el SDK para poder encontrar el archivo del SDK.
 
 Una vez establecido el directorio de trabajo actual de la aplicación podemos continuar a iniciar el SDK.
 
@@ -78,13 +95,19 @@ La función `fSetNombrePAQ` retorna un valor de tipo `int`:
 * Otro valor sería un código de error donde no se pudo establecer una conexión al SDK o las credenciales ingresadas por el usuario no son válidas.
 
 Ejemplo de cómo iniciar el SDK sin parámetros:
-```csharp
-public const string NombrePaq = "CONTPAQ I Comercial"
 
-public static int InicializarSdk()
+```csharp
+/// <summary>
+///     Inicia la conexión con el sistema y muestra una ventana de autenticación donde el usuario podrá ingresar su nombre
+///     de usuario y contraseña.
+/// </summary>
+public static void IniciarSdk()
 {
-    SetCurrentDirectory();
-    return ComercialSdk.fSetNombrePAQ(NombrePaqComercial);
+    // Establecer el directorio de trabajo en el directorio donde se encuentra el SDK
+    EstablecerElDirectorioDeTrabajo();
+
+    // Iniciar conexión
+    ComercialSdk.fSetNombrePAQ(NombresPaqSdk.Comercial).TirarSiEsError();
 }
 ```
 
@@ -96,12 +119,24 @@ La función `fInicioSesionSDK` toma como parámetros el nombre de usuario y cont
 Si las credenciales pasadas como parámetros a la función `fInicioSesionSDK` son correctas, la función `fSetNombrePAQ` retorna el valor `0`, de lo contrario el valor de retorno sera un código de error.
 
 Ejemplo de cómo iniciar el SDK con parámetros:
+
 ```csharp
-public static int InicializarSdk(string usuario, string password)
+/// <summary>
+///     Inicia la conexión con el sistema e ingresa el usuario y contraseña programáticamente para que no se muestre la
+///     ventana de autenticación de Comercial.
+/// </summary>
+/// <param name="nombreUsuario">Nombre de usuario del sistema de Comercial.</param>
+/// <param name="contrasena">Contraseña del sistema de Comercial.</param>
+public static void IniciarSdk(string nombreUsuario, string contrasena)
 {
-    SetCurrentDirectory();
-    ComercialSdk.fInicioSesionSDK(usuario, password);
-    return ComercialSdk.fSetNombrePAQ(NombrePaqComercial);
+    // Establecer el directorio de trabajo en el directorio donde se encuentra el SDK
+    EstablecerElDirectorioDeTrabajo();
+
+    // Ingresar programáticamente el usuario y contraseña del sistema de Comercial
+    ComercialSdk.fInicioSesionSDK(nombreUsuario, contrasena);
+
+    // Iniciar conexión
+    ComercialSdk.fSetNombrePAQ(NombresPaqSdk.Comercial).TirarSiEsError();
 }
 ```
 
@@ -113,16 +148,26 @@ Para inicializar el SDK y que al momento de abrir la empresa no se muestre la ve
 La funcion `fInicioSesionSDKCONTPAQi` toma como parámetros el nombre de usuario y contraseña del sistema de Contabilidad.
 
 Ejemplo de cómo iniciar el SDK con parámetros de CONTPAQi Contabilidad:
-```csharp
-public static int InicializarSdk(string usuario, string password, string usuarioContabilidad, string passwordContabilidad)
-{
-    int sdkResult = InicializarSdk(usuario, password);
-    if (sdkResult == 0)
-    {
-        ComercialSdk.fInicioSesionSDKCONTPAQi(usuarioContabilidad, passwordContabilidad);
-    }
 
-    return sdkResult;
+```csharp
+/// <summary>
+///     Inicia la conexión con el sistema e ingresa el usuario y contraseña programáticamente para que no se muestre la
+///     ventana de autenticación de Comercial y Contabilidad.
+/// </summary>
+/// <param name="nombreUsuarioComercial">Nombre de usuario del sistema de Comercial.</param>
+/// <param name="contrasenaComercial">Contraseña del sistema de Comercial.</param>
+/// <param name="nombreUsuarioContabilidad">Nombre de usuario del sistema de Contabilidad.</param>
+/// <param name="contrasenaContabilidad">Contraseña del sistema de Contabilidad.</param>
+public static void IniciarSdk(string nombreUsuarioComercial,
+                              string contrasenaComercial,
+                              string nombreUsuarioContabilidad,
+                              string contrasenaContabilidad)
+{
+    // Iniciar conexión con el sistema
+    IniciarSdk(nombreUsuarioComercial, contrasenaComercial);
+
+    // Ingresar programáticamente el usuario y contraseña del sistema de Contabilidad
+    ComercialSdk.fInicioSesionSDKCONTPAQi(nombreUsuarioContabilidad, contrasenaContabilidad);
 }
 ```
 
@@ -131,8 +176,12 @@ Al terminar de utilizar el SDK y antes de cerrar nuestra aplicacion es necesario
 
 Para terminar el SDK hacemos uso de la función `fTerminaSDK`.
 
-Ejemplo de cómo terminar el sdK:
+Ejemplo de cómo terminar el SDK:
+
 ```csharp
+/// <summary>
+///     Termina la conexión con el sistema y libera recursos.
+/// </summary>
 public static void TerminarSdk()
 {
     ComercialSdk.fTerminaSDK();
@@ -143,10 +192,15 @@ public static void TerminarSdk()
 Después de inicializar el SDK el siguiente paso es abrir la empresa con la que el SDK va a trabajar. Para abrir una empresa hacemos uso de la función `fAbreEmpresa` que toma como parámetro la ruta del directorio donde se encuentra la empresa.
 
 Ejemplo de cómo abrir una empresa:
+
 ```csharp
-public static int AbrirEmpresa(string rutaEmpresa)
+/// <summary>
+///     Abre la empresa de trabajo.
+/// </summary>
+/// <param name="rutaEmpresa">Ruta del directorio de la empresa.</param>
+public static void AbrirEmpresa(string rutaEmpresa)
 {
-    return ComercialSdk.fAbreEmpresa(rutaEmpresa);
+    ComercialSdk.fAbreEmpresa(rutaEmpresa).TirarSiEsError();
 }
 ```
 
@@ -154,7 +208,11 @@ public static int AbrirEmpresa(string rutaEmpresa)
 Después de haber trabajado con el SDK y antes de terminar el SDK es necesario cerrar la empresa abierta. Para cerrar la empresa hacemos uso de la función `fCierraEmpresa`.
 
 Ejemplo de cómo cerrar una empresa:
+
 ```csharp
+/// <summary>
+///     Cierra la empresa de trabajo.
+/// </summary>
 public static void CerrarEmpresa()
 {
     ComercialSdk.fCierraEmpresa();
