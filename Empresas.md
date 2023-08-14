@@ -52,14 +52,17 @@ Los repositorios genericos de SQL utilizan AutoMapper para proyectar el modelo d
 ## Dependency Injection
 
 ```csharp
-// Modelo SQL
-var empresaRepository = services.GetRequiredService<IEmpresaRepository<Empresas>>();
+public sealed class BuscarEmpresasConRepositorio
+{
+    private readonly IEmpresaRepository<Empresas> _empresaRepository;
+    // private readonly IEmpresaRepository<EmpresaDto> _empresaRepository;
+    // private readonly IEmpresaRepository<TuModelo> _empresaRepository;
 
-// Modelo Dto
-var empresaRepository = services.GetRequiredService<IEmpresaRepository<EmpresaDto>>();
-
-// Tu modelo
-var empresaRepository = services.GetRequiredService<IEmpresaRepository<TuModelo>>();
+    public BuscarEmpresasConRepositorio(IEmpresaRepository<Empresas> empresaRepository)
+    {
+        _empresaRepository = empresaRepository;
+    }
+}
 ```
 
 ## Buscar Por Nombre
