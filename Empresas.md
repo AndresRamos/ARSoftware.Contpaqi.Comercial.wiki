@@ -1,68 +1,85 @@
-Actualmente el SDK solo nos permite buscar el listado de empresas dadas de alta en el sistema. No podemos crear ni modificar empresas.
-
 # Buscar empresas
 
-## Modelo
+## Modelos
 
-Lo primero que debemos hacer es crear una clase que represente una empresa. Podemos tomar como referencia la tabla `Empresas` de la base de datos **Generales** del sistema para decidir qué datos queremos agregar.
+Para consultas el proyecto incluye los siguientes modelos:
+* `Empresas` - Modelo del esquema completo de la tabla de empresas en la base de datos.
+* `EmpresaDto` - Modelo con las propiedades mas comunes de una empresa.
+
+## Repositorios
+
+Para consultar el catalogo de empresas puedes utilizar los repositorios de empresas que implementan la interfaz `IEmpresaRepository<T>`.
 
 ```csharp
 /// <summary>
-///     Tabla Empresas - Tabla de Empresas
+///     Interfaz de repositorio que define métodos para consultar empresas.
 /// </summary>
-public sealed class EmpresaSdk
+/// <typeparam name="T">
+///     El tipo de empresa utilizado por el repositorio.
+/// </typeparam>
+public interface IEmpresaRepository<T> where T : class, new()
 {
     /// <summary>
-    ///     Campo CIDEMPRESA - Identificador de la empresa.
+    ///     Busca una empresa por su nombre.
     /// </summary>
-    public int Id { get; set; }
+    /// <param name="nombreEmpresa">
+    ///     Nombre de la empresa a buscar.
+    /// </param>
+    /// <returns>
+    ///     Una empresa, o <see langword="null" /> si no existe una empresa con el nombre proporcionado.
+    /// </returns>
+    T? BuscarPorNombre(string nombreEmpresa);
 
     /// <summary>
-    ///     Campo CNOMBREEMPRESA - Nombre de la empresa.
+    ///     Busca todas las empresas.
     /// </summary>
-    public string Nombre { get; set; }
-
-    /// <summary>
-    ///     Campo CRUTADATOS - Ruta de la empresa.
-    /// </summary>
-    public string Ruta { get; set; }
+    /// <returns>
+    ///     Lista de empresas.
+    /// </returns>
+    List<T> TraerTodo();
 }
 ```
 
-## Buscar todas las empresas
-Para buscar el listado de empresas hacemos uso de las funciones `fPosPrimerEmpresa` y `fPosSiguienteEmpresa`.
+Los repositorios disponibles para SDK son:
+* `EmpresaSdkRepository` - Implementa `IEmpresaRepository<Empresas>`
 
-Ejemplo de cómo buscar el listado de empresas creadas en el sistema:
+Los repositorios disponibles para SQL son:
+* `EmpresaSqlRepository` - Implementa `IEmpresaRepository<Empresas>`
+* `EmpresaSqlRepository<T>` - Implementa `IEmpresaRepository<T>`
+
+Los repositorios genericos de SQL utilizan AutoMapper para proyectar el modelo de SQL `Empresas` al tipo del parametro `T` por lo que debes crear una configuracion de mapeo con AutoMapper para que funcione. El poyecto ya incluye una configuracion de mapeo para `EmpresaDto`.
+
+## Dependency Injection
 
 ```csharp
-/// <summary>
-///     Busca la lista de empresas del sistema.
-/// </summary>
-/// <returns>Lista de empresas del sistema.</returns>
-public static List<EmpresaSdk> BuscarEmpresas()
+// Modelo SQL
+var empresaRepository = services.GetRequiredService<IEmpresaRepository<Empresas>>();
+
+// Modelo Dto
+var empresaRepository = services.GetRequiredService<IEmpresaRepository<EmpresaDto>>();
+
+// Tu modelo
+var empresaRepository = services.GetRequiredService<IEmpresaRepository<TuModelo>>();
+```
+
+## Buscar Por Nombre
+```csharp
+public void BuscarPorNombre()
 {
-    var empresasList = new List<EmpresaSdk>();
+    var nombreEmpresa = "EMPRESA PRUEBA";
 
-    // Declarar variables a leer de la base de datos
-    var idBd = 0;
-    var nombreBd = new StringBuilder(SdkConstantes.kLongNombre);
-    var rutaBd = new StringBuilder(SdkConstantes.kLongRuta);
+    Empresas? empresa = _empresaRepository.BuscarPorNombre(nombreEmpresa);
 
-    // Posicionar el SDK en el primer registro
-    int sdkResult = ComercialSdk.fPosPrimerEmpresa(ref idBd, nombreBd, rutaBd);
-    if (sdkResult != SdkConstantes.CodigoExito)
-        return empresasList;
-
-    // Instanciar una empresa y asignar los datos de la base de datos
-    empresasList.Add(new EmpresaSdk { Id = idBd, Nombre = nombreBd.ToString(), Ruta = rutaBd.ToString() });
-
-    // Crear un loop y posicionar el SDK en el siguiente registro
-    while (ComercialSdk.fPosSiguienteEmpresa(ref idBd, nombreBd, rutaBd) == SdkConstantes.CodigoExito)
-    {
-        // Instanciar una empresa y asignar los datos de la base de datos       
-        empresasList.Add(new EmpresaSdk { Id = idBd, Nombre = nombreBd.ToString(), Ruta = rutaBd.ToString() });
-    }
-
-    return empresasList;
+    _logger.LogInformation("{@Empresa}", empresa);
 }
+```
+
+## Traer Todo
+```csharp
+ public void TraerTodo()
+ {
+     List<Empresas> empresas = _empresaRepository.TraerTodo();
+
+     _logger.LogInformation("{@Empresas}", empresas);
+ }
 ```
