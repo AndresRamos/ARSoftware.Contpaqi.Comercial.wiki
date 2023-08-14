@@ -1,14 +1,57 @@
-# Buscar empresas
+# Modelos
 
-## Modelos
+## Empresas
 
-Para consultas el proyecto incluye los siguientes modelos:
-* `Empresas` - Modelo del esquema completo de la tabla de empresas en la base de datos.
-* `EmpresaDto` - Modelo con las propiedades mas comunes de una empresa.
+La clase `Empresas` representa el modelo del SQL con el esquema completo de la tabla de empresas en la base de datos. Se utiliza principalmente para consultar el catalogo de empresas cuando se necesita obtener el esquema completo.
+
+```csharp
+public partial class Empresas
+{
+    public int CIDEMPRESA { get; set; }
+    public string CNOMBREEMPRESA { get; set; } = null!;
+    public string CRUTADATOS { get; set; } = null!;
+    public string CRUTARESPALDOS { get; set; } = null!;
+}
+```
+
+## EmpresaDto
+
+La clase `EmpresaDto` representa un modelo de empresa simplificado. Se utiliza principalmente para consultar el catalogo de empresas cuando solo se necesitan algunas propiedades. Las propiedades de este modelo tienen los los mismos nombres que las propiedades del modelo de SQL para facilitar la asignacion de valores cuando se utiliza con los repositorios genericos de empresas, como por ejemplo los que implementan `IEmpresaRepository<T>` de `EmpresaDto`.
+
+```csharp
+public class EmpresaDto
+{
+    /// <summary>
+    ///     Id de la empresa.
+    /// </summary>
+    public int CIDEMPRESA { get; set; }
+
+    /// <summary>
+    ///     Nombre de la empresa.
+    /// </summary>
+    public string CNOMBREEMPRESA { get; set; } = string.Empty;
+
+    /// <summary>
+    ///     Ruta de la empresa.
+    /// </summary>
+    public string CRUTADATOS { get; set; } = string.Empty;
+}
+```
+
+# Consultas
 
 ## Repositorios
 
-Para consultar el catalogo de empresas puedes utilizar los repositorios de empresas que implementan la interfaz `IEmpresaRepository<T>`.
+El proyecto incluye repositorios que implementan la interfaz `IEmpresaRepository<T>` que proporciona metodos que puedes utilizar para consultar el catalogo de empresas.
+
+Los repositorios disponibles para SDK son:
+* `EmpresaSdkRepository` - Implementa `IEmpresaRepository<Empresas>`
+
+Los repositorios disponibles para SQL son:
+* `EmpresaSqlRepository` - Implementa `IEmpresaRepository<Empresas>`
+* `EmpresaSqlRepository<T>` - Implementa `IEmpresaRepository<T>`
+
+El repositorio `EmpresaSqlRepository<T>` utiliza AutoMapper para proyectar el modelo de SQL `Empresas` al tipo del parametro `T` por lo que debes crear una configuracion de mapeo con AutoMapper para que funcione. El poyecto ya incluye una configuracion de mapeo para `EmpresaDto`.
 
 ```csharp
 /// <summary>
@@ -39,15 +82,6 @@ public interface IEmpresaRepository<T> where T : class, new()
     List<T> TraerTodo();
 }
 ```
-
-Los repositorios disponibles para SDK son:
-* `EmpresaSdkRepository` - Implementa `IEmpresaRepository<Empresas>`
-
-Los repositorios disponibles para SQL son:
-* `EmpresaSqlRepository` - Implementa `IEmpresaRepository<Empresas>`
-* `EmpresaSqlRepository<T>` - Implementa `IEmpresaRepository<T>`
-
-Los repositorios genericos de SQL utilizan AutoMapper para proyectar el modelo de SQL `Empresas` al tipo del parametro `T` por lo que debes crear una configuracion de mapeo con AutoMapper para que funcione. El poyecto ya incluye una configuracion de mapeo para `EmpresaDto`.
 
 ## Dependency Injection
 
