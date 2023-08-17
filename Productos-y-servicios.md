@@ -349,3 +349,116 @@ Los repositorios disponibles para SQL son:
 * `ProductoSqlRepository<T>` - Implementa `IProductoRepository<T>`.
 
 El repositorio `ProductoSqlRepository<T>` utiliza AutoMapper para proyectar el modelo de SQL `admProductos` al tipo del parametro `T` por lo debes crear una configuracion de mapeo con AutoMapper para que funcione. El proyecto ya incluye una configuracion de mapeo para el tipo `ProductoDto`.
+
+```csharp
+public interface IProductoRepository<T> where T : class, new()
+{
+    /// <summary>
+    ///     Busca un producto por código.
+    /// </summary>
+    /// <param name="codigoProducto">
+    ///     Código del producto a buscar.
+    /// </param>
+    /// <returns>
+    ///     Un producto, o <see langword="null" /> si no existe un producto con el código proporcionado.
+    /// </returns>
+    T? BuscarPorCodigo(string codigoProducto);
+
+    /// <summary>
+    ///     Busca un producto por id.
+    /// </summary>
+    /// <param name="idProducto">
+    ///     Id del producto a buscar.
+    /// </param>
+    /// <returns>
+    ///     Un producto, o <see langword="null" /> si no existe un producto con el id proporcionado.
+    /// </returns>
+    T? BuscarPorId(int idProducto);
+
+    /// <summary>
+    ///     Busca productos por tipo.
+    /// </summary>
+    /// <param name="tipoProducto">
+    ///     Tipo de los producto a buscar.
+    /// </param>
+    /// <returns>
+    ///     Lista de productos.
+    /// </returns>
+    List<T> TraerPorTipo(TipoProducto tipoProducto);
+
+    /// <summary>
+    ///     Busca todos los productos.
+    /// </summary>
+    /// <returns>
+    ///     Lista de productos.
+    /// </returns>
+    List<T> TraerTodo();
+}
+```
+
+
+## Dependency Injection
+
+```csharp
+public sealed class BuscarProductosConRepositorio
+{
+    private readonly IProductoRepository<admProductos> _productoRepository;
+    // private readonly IProductoRepository<ProductoDto> _productoRepository;
+    // private readonly IProductoRepository<TuModelo> _productoRepository;
+
+    public BuscarProductosConRepositorio(IProductoRepository<admProductos> productoRepository)
+    {
+        _productoRepository = productoRepository;
+    }
+}
+```
+
+## Buscar Por Codigo
+
+```csharp
+public void BuscarPorCodigo()
+{
+    var codigoProducto = "PRUEBA";
+
+    admProductos? producto = _productoRepository.BuscarPorCodigo(codigoProducto);
+
+    _logger.LogInformation("{@Producto}", producto);
+}
+```
+
+## Buscar Por Id
+
+```csharp
+public void BuscarPorId()
+{
+    var idProducto = 1;
+
+    admProductos? producto = _productoRepository.BuscarPorId(idProducto);
+
+    _logger.LogInformation("{@Producto}", producto);
+}
+```
+
+## Traer Por Tipo
+
+```csharp
+public void TraerPorTipo()
+{
+    var tipoProducto = TipoProducto.Servicio;
+
+    List<admProductos> productos = _productoRepository.TraerPorTipo(tipoProducto);
+
+    _logger.LogInformation("{@Productos}", productos);
+}
+```
+
+## Traer Todo
+
+```csharp
+public void TraerTodo()
+{
+    List<admProductos> productos = _productoRepository.TraerTodo();
+
+    _logger.LogInformation("{@Productos}", productos);
+}
+```
