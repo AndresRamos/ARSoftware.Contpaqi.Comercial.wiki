@@ -1,205 +1,351 @@
-# Buscar productos
+# Modelos
 
-## Modelo
+## Producto
+
+La clase `Producto` representa un modelo amigable de un producto o servicio. Se utiliza principalmente para la creación de productos y servicios.
+
 ```csharp
-/// <summary>
-///     Tabla admProductos – Tabla de Productos
-/// </summary>
-public class ProductoSdk
+public class Producto
 {
     /// <summary>
-    ///     Campo CIDPRODUCTO - Identificador del producto.
+    ///     Id del producto.
     /// </summary>
     public int Id { get; set; }
 
     /// <summary>
-    ///     Campo CCODIGOPRODUCTO - Código del producto.
+    ///     Codigo del producto.
     /// </summary>
-    public string Codigo { get; set; }
+    public string Codigo { get; set; } = string.Empty;
 
     /// <summary>
-    ///     Campo CNOMBREPRODUCTO - Nombre del producto.
+    ///     Nombre del producto.
     /// </summary>
-    public string Nombre { get; set; }
+    public string Nombre { get; set; } = string.Empty;
 
     /// <summary>
-    ///     Campo CTIPOPRODUCTO - Tipo de producto: 1 = Producto, 2 = Paquete, 3 = Servicio
+    ///     Tipo del producto.
     /// </summary>
-    public int Tipo { get; set; }
+    [JsonConverter(typeof(JsonStringEnumConverter))]
+    public TipoProducto Tipo { get; set; } = TipoProducto.Producto;
 
-    public override string ToString()
+    /// <summary>
+    ///     Clave SAT del producto.
+    /// </summary>
+    public string ClaveSat { get; set; } = string.Empty;
+
+    /// <summary>
+    ///     Datos extra del producto.
+    /// </summary>
+    public Dictionary<string, string> DatosExtra { get; set; } = new();
+}
+```
+
+## admProductos
+
+La clase `admProductos` representa el modelo de SQL con el esquema completo de la tabla de productos en la base de datos. Se utiliza principalmente para consultar el catalogo de productos cuando se necesita obtener el esquema completo.
+
+```csharp
+public partial class admProductos
+{
+    public int CIDPRODUCTO { get; set; }
+    public string CCODIGOPRODUCTO { get; set; } = null!;
+    public string CNOMBREPRODUCTO { get; set; } = null!;
+    public int CTIPOPRODUCTO { get; set; }
+    public DateTime CFECHAALTAPRODUCTO { get; set; }
+    public int CCONTROLEXISTENCIA { get; set; }
+    public int CIDFOTOPRODUCTO { get; set; }
+    public string? CDESCRIPCIONPRODUCTO { get; set; }
+    public int CMETODOCOSTEO { get; set; }
+    public double CPESOPRODUCTO { get; set; }
+    public double CCOMVENTAEXCEPPRODUCTO { get; set; }
+    public double CCOMCOBROEXCEPPRODUCTO { get; set; }
+    public double CCOSTOESTANDAR { get; set; }
+    public double CMARGENUTILIDAD { get; set; }
+    public int CSTATUSPRODUCTO { get; set; }
+    public int CIDUNIDADBASE { get; set; }
+    public int CIDUNIDADNOCONVERTIBLE { get; set; }
+    public DateTime CFECHABAJA { get; set; }
+    public double CIMPUESTO1 { get; set; }
+    public double CIMPUESTO2 { get; set; }
+    public double CIMPUESTO3 { get; set; }
+    public double CRETENCION1 { get; set; }
+    public double CRETENCION2 { get; set; }
+    public int CIDPADRECARACTERISTICA1 { get; set; }
+    public int CIDPADRECARACTERISTICA2 { get; set; }
+    public int CIDPADRECARACTERISTICA3 { get; set; }
+    public int CIDVALORCLASIFICACION1 { get; set; }
+    public int CIDVALORCLASIFICACION2 { get; set; }
+    public int CIDVALORCLASIFICACION3 { get; set; }
+    public int CIDVALORCLASIFICACION4 { get; set; }
+    public int CIDVALORCLASIFICACION5 { get; set; }
+    public int CIDVALORCLASIFICACION6 { get; set; }
+    public string CSEGCONTPRODUCTO1 { get; set; } = null!;
+    public string CSEGCONTPRODUCTO2 { get; set; } = null!;
+    public string CSEGCONTPRODUCTO3 { get; set; } = null!;
+    public string CTEXTOEXTRA1 { get; set; } = null!;
+    public string CTEXTOEXTRA2 { get; set; } = null!;
+    public string CTEXTOEXTRA3 { get; set; } = null!;
+    public DateTime CFECHAEXTRA { get; set; }
+    public double CIMPORTEEXTRA1 { get; set; }
+    public double CIMPORTEEXTRA2 { get; set; }
+    public double CIMPORTEEXTRA3 { get; set; }
+    public double CIMPORTEEXTRA4 { get; set; }
+    public double CPRECIO1 { get; set; }
+    public double CPRECIO2 { get; set; }
+    public double CPRECIO3 { get; set; }
+    public double CPRECIO4 { get; set; }
+    public double CPRECIO5 { get; set; }
+    public double CPRECIO6 { get; set; }
+    public double CPRECIO7 { get; set; }
+    public double CPRECIO8 { get; set; }
+    public double CPRECIO9 { get; set; }
+    public double CPRECIO10 { get; set; }
+    public int CBANUNIDADES { get; set; }
+    public int CBANCARACTERISTICAS { get; set; }
+    public int CBANMETODOCOSTEO { get; set; }
+    public int CBANMAXMIN { get; set; }
+    public int CBANPRECIO { get; set; }
+    public int CBANIMPUESTO { get; set; }
+    public int CBANCODIGOBARRA { get; set; }
+    public int CBANCOMPONENTE { get; set; }
+    public string CTIMESTAMP { get; set; } = null!;
+    public int CERRORCOSTO { get; set; }
+    public DateTime CFECHAERRORCOSTO { get; set; }
+    public double CPRECIOCALCULADO { get; set; }
+    public int CESTADOPRECIO { get; set; }
+    public int CBANUBICACION { get; set; }
+    public int CESEXENTO { get; set; }
+    public int CEXISTENCIANEGATIVA { get; set; }
+    public double CCOSTOEXT1 { get; set; }
+    public double CCOSTOEXT2 { get; set; }
+    public double CCOSTOEXT3 { get; set; }
+    public double CCOSTOEXT4 { get; set; }
+    public double CCOSTOEXT5 { get; set; }
+    public DateTime CFECCOSEX1 { get; set; }
+    public DateTime CFECCOSEX2 { get; set; }
+    public DateTime CFECCOSEX3 { get; set; }
+    public DateTime CFECCOSEX4 { get; set; }
+    public DateTime CFECCOSEX5 { get; set; }
+    public int CMONCOSEX1 { get; set; }
+    public int CMONCOSEX2 { get; set; }
+    public int CMONCOSEX3 { get; set; }
+    public int CMONCOSEX4 { get; set; }
+    public int CMONCOSEX5 { get; set; }
+    public int CBANCOSEX { get; set; }
+    public int CESCUOTAI2 { get; set; }
+    public int CESCUOTAI3 { get; set; }
+    public int CIDUNIDADCOMPRA { get; set; }
+    public int CIDUNIDADVENTA { get; set; }
+    public int CSUBTIPO { get; set; }
+    public string CCODALTERN { get; set; } = null!;
+    public string CNOMALTERN { get; set; } = null!;
+    public string CDESCCORTA { get; set; } = null!;
+    public int CIDMONEDA { get; set; }
+    public int CUSABASCU { get; set; }
+    public int CTIPOPAQUE { get; set; }
+    public int CPRECSELEC { get; set; }
+    public int CDESGLOSAI2 { get; set; }
+    public string CSEGCONTPRODUCTO4 { get; set; } = null!;
+    public string CSEGCONTPRODUCTO5 { get; set; } = null!;
+    public string CSEGCONTPRODUCTO6 { get; set; } = null!;
+    public string CSEGCONTPRODUCTO7 { get; set; } = null!;
+    public string CCTAPRED { get; set; } = null!;
+    public int CNODESCOMP { get; set; }
+    public int CIDUNIXML { get; set; }
+    public string CCLAVESAT { get; set; } = null!;
+    public double CCANTIDADFISCAL { get; set; }
+}
+```
+
+## ProductoDto
+
+La clase `ProductoDto` representa un modelo de producto simplificado. Se utiliza principalmente para consultar el catalogo de productos cuando solo se necesitan algunas propiedades. Las propiedades de este modelo tienen los los mismos nombres que las propiedades del modelo de SQL para facilitar la asignacion de valores cuando se utiliza con los repositorios genericos de productos, como por ejemplo los que implementan `IProductoRepository<T>` de `ProductoDto`.
+
+```csharp
+public class ProductoDto
+{
+    /// <summary>
+    ///     Id del producto.
+    /// </summary>
+    public int CIDPRODUCTO { get; set; }
+
+    /// <summary>
+    ///     Código del producto.
+    /// </summary>
+    public string CCODIGOPRODUCTO { get; set; } = string.Empty;
+
+    /// <summary>
+    ///     Nombre del producto.
+    /// </summary>
+    public string CNOMBREPRODUCTO { get; set; } = string.Empty;
+
+    /// <summary>
+    ///     Tipo de producto: 1 = Producto, 2 = Paquete, 3 = Servicio
+    /// </summary>
+    public int CTIPOPRODUCTO { get; set; }
+
+    /// <summary>
+    ///     Clave SAT para identificar al producto o servicio.
+    /// </summary>
+    public string CCLAVESAT { get; set; } = string.Empty;
+}
+```
+
+# Comandos
+
+## Servicios
+
+El servicio `IProductoService` define metodos para crear, actualizar y eliminar productos.
+
+```csharp
+public interface IProductoService
+{
+    /// <summary>
+    ///     Actualiza un producto por dato abstracto.
+    /// </summary>
+    /// <param name="codigoProducto">Código del producto a actualizar.</param>
+    /// <param name="producto">Producto a actualizar.</param>
+    void Actualizar(string codigoProducto, tProducto producto);
+
+    /// <summary>
+    ///     Actualiza un producto por su Id. Los datos a actualizar se pasan en un diccionario donde la llave es el nombre de
+    ///     la columna de la tabla de productos en la base de datos y el valor es un valor valido para la columna.
+    /// </summary>
+    /// <param name="idProducto">Id del producto a actualizar.</param>
+    /// <param name="datosProducto">Datos del producto a actualizar.</param>
+    void Actualizar(int idProducto, Dictionary<string, string> datosProducto);
+
+    /// <summary>
+    ///     Actualiza un producto por su código. Los datos a actualizar se pasan en un diccionario donde la llave es el nombre
+    ///     de la columna de la tabla de productos en la base de datos y el valor es un valor valido para la columna.
+    /// </summary>
+    /// <param name="codigoProducto">Código del producto a actualizar.</param>
+    /// <param name="datosProducto">Datos del producto a actualizar.</param>
+    void Actualizar(string codigoProducto, Dictionary<string, string> datosProducto);
+
+    /// <summary>
+    ///     Crea un producto por dato abstracto.
+    /// </summary>
+    /// <param name="producto">Producto a crear.</param>
+    /// <returns>Id del producto creado.</returns>
+    int Crear(tProducto producto);
+
+    /// <summary>
+    ///     Crear un producto. Los datos del producto se pasan en un diccionario donde la llave es el nombre de la columna de
+    ///     la tabla de productos en la base de datos y el valor es un valor valido para la columna.
+    /// </summary>
+    /// <param name="datosProducto">Datos del producto a crear.</param>
+    /// <returns>Id del producto creado.</returns>
+    int Crear(Dictionary<string, string> datosProducto);
+
+    /// <summary>
+    ///     Crea un producto.
+    /// </summary>
+    /// <param name="producto">Producto a crear.</param>
+    /// <returns>Id del producto creado.</returns>
+    int Crear(Producto producto);
+
+    /// <summary>
+    ///     Elimina un producto por su Id.
+    /// </summary>
+    /// <param name="idProducto">Id del producto a eliminar.</param>
+    void Eliminar(int idProducto);
+
+    /// <summary>
+    ///     Elimina un producto por su código.
+    /// </summary>
+    /// <param name="codigoProducto">Código del producto a eliminar.</param>
+    void Eliminar(string codigoProducto);
+}
+```
+
+## Crear Producto
+
+```csharp
+public class CrearProducto
+{
+    private readonly IProductoService _productoService;
+
+    public CrearProducto(IProductoService productoService)
     {
-        return $"{Id} - {Codigo} - {Nombre} - {Tipo}";
+        _productoService = productoService;
+    }
+
+    public int Crear()
+    {
+        var producto = new Producto
+        {
+            Codigo = "PRUEBA", Nombre = "PRODUCTO DE PRUEBAS", Tipo = TipoProducto.Servicio, ClaveSat = "43231500"
+        };
+
+        producto.DatosExtra.Add(nameof(admProductos.CTEXTOEXTRA1), "Texto Extra 1");
+        producto.DatosExtra.Add(nameof(admProductos.CTEXTOEXTRA2), "Texto Extra 2");
+
+        return _productoService.Crear(producto);
     }
 }
 ```
 
-## Leer datos del producto
+## Editar Producto
+
 ```csharp
-/// <summary>
-///     Lee los datos del producto donde el SDK esta posicionado.
-/// </summary>
-/// <returns>Regresa un producto con los sus datos asignados.</returns>
-private static ProductoSdk LeerDatosProducto()
+public class EditarProducto
 {
-    // Declarar variables a leer de la base de datos
-    var idBd = new StringBuilder(3000);
-    var codigoBd = new StringBuilder(3000);
-    var nombreBd = new StringBuilder(3000);
-    var tipoBd = new StringBuilder(3000);
+    private readonly IProductoService _productoService;
 
-    // Leer los datos del registro donde el SDK esta posicionado
-    ComercialSdk.fLeeDatoProducto("CIDPRODUCTO", idBd, 3000).TirarSiEsError();
-    ComercialSdk.fLeeDatoProducto("CCODIGOPRODUCTO", codigoBd, 3000).TirarSiEsError();
-    ComercialSdk.fLeeDatoProducto("CNOMBREPRODUCTO", nombreBd, 3000).TirarSiEsError();
-    ComercialSdk.fLeeDatoProducto("CTIPOPRODUCTO", tipoBd, 3000).TirarSiEsError();
-
-    // Instanciar un producto y asignar los datos de la base de datos
-    return new ProductoSdk
+    public EditarProducto(IProductoService productoService)
     {
-        Id = int.Parse(idBd.ToString()),
-        Codigo = codigoBd.ToString(),
-        Nombre = nombreBd.ToString(),
-        Tipo = int.Parse(tipoBd.ToString())
-    };
-}
-```
-
-## Buscar producto por id
-```csharp
-/// <summary>
-///     Busca un producto por id.
-/// </summary>
-/// <param name="productoId">El id del producto a buscar.</param>
-/// <returns>El producto a buscar.</returns>
-public static ProductoSdk BuscarProductoPorId(int productoId)
-{
-    // Buscar el producto por id
-    // Si el producto existe el SDK se posiciona en el registro
-    ComercialSdk.fBuscaIdProducto(productoId).TirarSiEsError();
-
-    // Leer los datos del registro donde el SDK esta posicionado
-    return LeerDatosProducto();
-}
-```
-
-## Buscar producto por código
-```csharp
-/// <summary>
-///     Busca un producto por código.
-/// </summary>
-/// <param name="productoCodigo">El código del producto a buscar.</param>
-/// <returns>El producto a buscar.</returns>
-public static ProductoSdk BuscarProductoPorCodigo(string productoCodigo)
-{
-    // Buscar el producto por código
-    // Si el producto existe el SDK se posiciona en el registro
-    ComercialSdk.fBuscaProducto(productoCodigo).TirarSiEsError();
-
-    // Leer los datos del registro donde el SDK esta posicionado
-    return LeerDatosProducto();
-}
-```
-
-## Buscar todos los productos
-```csharp
-/// <summary>
-///     Busca todos los productos.
-/// </summary>
-/// <returns>La lista de productos.</returns>
-public static List<ProductoSdk> BuscarProductos()
-{
-    var productosList = new List<ProductoSdk>();
-
-    // Posicionar el SDK en el primer registro
-    int resultado = ComercialSdk.fPosPrimerProducto();
-    if (resultado == SdkConstantes.CodigoExito)
-        // Leer los datos del registro donde el SDK esta posicionado
-        productosList.Add(LeerDatosProducto());
-    else
-        return productosList;
-
-    // Crear un loop y posicionar el SDK en el siguiente registro
-    while (ComercialSdk.fPosSiguienteProducto() == SdkConstantes.CodigoExito)
-    {
-        // Leer los datos del registro donde el SDK esta posicionado
-        productosList.Add(LeerDatosProducto());
-
-        // Checar si el SDK esta posicionado en el ultimo registro
-        // Si el SDK esta posicionado en el ultimo registro salir del loop
-        if (ComercialSdk.fPosEOFProducto() == 1)
-            break;
+        _productoService = productoService;
     }
 
-    return productosList;
-}
-```
-
-# Crear producto
-```csharp
-/// <summary>
-///     Crea un producto nuevo.
-/// </summary>
-/// <param name="producto">Producto del cual se asignaran los datos.</param>
-/// <returns>El id del producto creado.</returns>
-public static int CrearProducto(ProductoSdk producto)
-{
-    // Instanciar un producto con la estructura tProducto del SDK
-    var productoNuevo = new tProducto
+    public void Editar()
     {
-        cCodigoProducto = producto.Codigo,
-        cNombreProducto = producto.Nombre,
-        cTipoProducto = producto.Tipo,
-        cFechaAltaProducto = DateTime.Today.ToString(FormatosFechaSdk.Fecha),
-        cStatusProducto = 1
-    };
+        var codigoProducto = "PRUEBA";
 
-    // Declarar una variable donde se asignara el id del producto nuevo
-    var productoNuevoId = 0;
+        var datosProducto = new Dictionary<string, string>
+        {
+            { nameof(admProductos.CTEXTOEXTRA1), "Texto Extra 1" },
+            { nameof(admProductos.CTEXTOEXTRA2), "Texto Extra 2" },
+            { nameof(admProductos.CTEXTOEXTRA3), "Texto Extra 3" }
+        };
 
-    // Crear producto nuevo
-    ComercialSdk.fAltaProducto(ref productoNuevoId, ref productoNuevo).TirarSiEsError();
-
-    return productoNuevoId;
+        _productoService.Actualizar(codigoProducto, datosProducto);
+    }
 }
 ```
 
-# Actualizar producto
+## Eliminar Producto
+
 ```csharp
-/// <summary>
-///     Actualiza un producto.
-/// </summary>
-/// <param name="producto">Producto del que se asignaran los datos a modificar.</param>
-public static void ActualizarProducto(ProductoSdk producto)
+public class EliminarProducto
 {
-    // Buscar el producto por código
-    // Si el producto existe el SDK se posiciona en el registro
-    ComercialSdk.fBuscaProducto(producto.Codigo).TirarSiEsError();
+    private readonly IProductoService _productoService;
 
-    // Activar el modo de edición
-    ComercialSdk.fEditaProducto().TirarSiEsError();
+    public EliminarProducto(IProductoService productoService)
+    {
+        _productoService = productoService;
+    }
 
-    // Actualizar los campos del registro donde el SDK esta posicionado
-    ComercialSdk.fSetDatoProducto("CNOMBREPRODUCTO", producto.Nombre).TirarSiEsError();
+    public void Eliminar()
+    {
+        var codigoProducto = "PRUEBA";
 
-    // Guardar los cambios realizados al registro
-    ComercialSdk.fGuardaProducto().TirarSiEsError();
+        _productoService.Eliminar(codigoProducto);
+    }
 }
 ```
 
-# Eliminar producto
-```csharp
-/// <summary>
-///     Elimina un producto.
-/// </summary>
-/// <param name="producto">El producto a eliminar.</param>
-public static void EliminarProducto(ProductoSdk producto)
-{
-    // Buscar el producto por codigo
-    // Si el producto existe el SDK se posiciona en el registro
-    ComercialSdk.fBuscaProducto(producto.Codigo).TirarSiEsError();
+# Repositorios
 
-    // Borrar el registro de la base de datos 
-    ComercialSdk.fBorraProducto().TirarSiEsError();
-}
-```
+El proyecto incluye repositorios que implementan la interfaz `IProductoRepository<T>` que proporciona metodos que puedes utilizar para consultar el catalogo de productos.
+
+Los repositorios disponibles para SDK son:
+* `ProductoSdkRepository<T>` - Implementa `IProductoRepository<T>`.
+
+El repositorio `ProductoSdkRepository<T>` utiliza reflection para buscar los valores de la propiedades del tipo `T` en el modelo de SQL `admProductos` por lo que debes asegurarte que las propiedades del tipo `T` tengan el mismo nombre que las columnas de la tabla `admProductos` en la base de datos. El proyecto ya incluye un tipo `ProductoDto` que cumple con este requisito.
+
+Los repositorios disponibles para SQL son:
+* `ProductoSqlRepository` - Implementa `IProductoRepository<admProductos>`
+* `ProductoSqlRepository<T>` - Implementa `IProductoRepository<T>`.
+
+El repositorio `ProductoSqlRepository<T>` utiliza AutoMapper para proyectar el modelo de SQL `admProductos` al tipo del parametro `T` por lo debes crear una configuracion de mapeo con AutoMapper para que funcione. El proyecto ya incluye una configuracion de mapeo para el tipo `ProductoDto`.
