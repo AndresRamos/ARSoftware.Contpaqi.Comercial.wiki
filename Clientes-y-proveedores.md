@@ -193,7 +193,7 @@ public partial class admClientes
 
 ## ClienteProveedorDto
 
-La clase `ClienteProveedorDto` representa un modelo cliente simplificado. Se utiliza principalmente para consultar el catalogo de clientes cuando solo se necesitan algunas propiedades. Las propiedades de este modelo tienen los los mismos nombres que las propiedades del modelo de SQL para facilitar la asignacion de valores cuando se utiliza con los repositorios genericos de clientes, como por ejemplo los que implementan `IClienteProveedorRepository<T>` de `ClienteProveedorDto`.
+La clase `ClienteProveedorDto` representa un modelo de cliente simplificado. Se utiliza principalmente para consultar el catalogo de clientes cuando solo se necesitan algunas propiedades. Las propiedades de este modelo tienen los los mismos nombres que las propiedades del modelo de SQL para facilitar la asignacion de valores cuando se utiliza con los repositorios genericos de clientes, como por ejemplo los que implementan `IClienteProveedorRepository<T>` de `ClienteProveedorDto`.
 
 ```csharp
 public class ClienteProveedorDto
@@ -389,7 +389,7 @@ public class EliminarCliente
 
 ## Repositorios
 
-El proyecto incluye repositorios que implementan la interfaz `IClienteProveedorRepository<T>` que proporciona metodos que puedes utilizar para consultar el catalogo clientes.
+El proyecto incluye repositorios que implementan la interfaz `IClienteProveedorRepository<T>` que proporciona metodos que puedes utilizar para consultar el catalogo de clientes.
 
 Los repositorios disponibles para SDK son:
 * `ClienteProveedorSdkRepository<T>` - Implementa `IClienteProveedorRepository<T>`.
