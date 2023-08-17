@@ -243,7 +243,7 @@ public interface IAlmacenRepository<T> where T : class, new()
 ## Dependency Injection
 
 ```csharp
-public sealed class BuscarAlmacenesConRepositorio : IBuscarAlmacenes
+public sealed class BuscarAlmacenesConRepositorio
 {
     private readonly IAlmacenRepository<admAlmacenes> _almacenRepository;
     // private readonly IAlmacenRepository<AlmacenDto> _almacenRepository;
