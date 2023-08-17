@@ -2,7 +2,7 @@
 
 ## Agente
 
-La clase `Agente` representa un modelo amigable de un agente. Se utilia principalmente para crear un nuevo agente.
+La clase `Agente` representa un modelo amigable de un agente. Se utiliza principalmente para la creación de agentes.
 
 ```csharp
 public class Agente
@@ -37,7 +37,7 @@ public class Agente
 
 ## admAgentes
 
-La clase `admAgentes` representa el modelo de SQL de un agente en la base de datos. Se utiliza principalmente para consultar los agentes cuando se necesitan todas las propiedades.
+La clase `admAgentes` representa el modelo de SQL con el esquema completo de la tabla de agentes en la base de datos. Se utiliza principalmente para consultar el catalogo de agentes cuando se necesita obtener el esquema completo.
 
 ```csharp
 public partial class admAgentes
@@ -74,7 +74,7 @@ public partial class admAgentes
 
 ## AgenteDto
 
-La clase `AgenteDto` representa un agente solo con las propiedades mas comunes. Se utiliza principalmente para consultar los agentes cuando solo se necesitan algunas propiedades. Las propiedades de este modelo tienen los los mismos nombres que las propiedades del modelo de SQL para facilitar la asignacion de valores cuando se utiliza con los repositorios genericos de Agentes, como por ejemplo los que implementan `IAgenteRepository<T>` de `AgenteDto`.
+La clase `AgenteDto` representa un modelo agente simplificado. Se utiliza principalmente para consultar el catalogo de agentes cuando solo se necesitan algunas propiedades. Las propiedades de este modelo tienen los los mismos nombres que las propiedades del modelo de SQL para facilitar la asignacion de valores cuando se utiliza con los repositorios genericos de agentes, como por ejemplo los que implementan `IAgenteRepository<T>` de `AgenteDto`.
 
 ```csharp
 public class AgenteDto
