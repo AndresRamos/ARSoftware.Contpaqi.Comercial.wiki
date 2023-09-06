@@ -48,11 +48,11 @@ Los repositorios disponibles para SDK son:
 * `EmpresaSdkRepository` - Implementa `IEmpresaRepository<Empresas>`
 
 Los repositorios disponibles para SQL son:
-* `EmpresaSqlRepository` - Implementa `IEmpresaRepository<Empresas>`
-* `EmpresaSqlRepository<T>` - Implementa `IEmpresaRepository<T>`
+* `EmpresaSqlRepository<T>` - Implementa `IEmpresaSqlRepository<T>`. `IEmpresaSqlRepository<T>` hereda de `IEmpresaRepository<T>` y define las versiones asincronas de los metodos para beneficiarse del uso de Entity Framework Core.
 
 El repositorio `EmpresaSqlRepository<T>` utiliza AutoMapper para proyectar el modelo de SQL `Empresas` al tipo del parametro `T` por lo que debes crear una configuracion de mapeo con AutoMapper para que funcione. El poyecto ya incluye una configuracion de mapeo para `EmpresaDto`.
 
+### `IEmpresaRepository<T>`
 ```csharp
 /// <summary>
 ///     Interfaz de repositorio que define métodos para consultar empresas.
@@ -80,6 +80,39 @@ public interface IEmpresaRepository<T> where T : class, new()
     ///     Lista de empresas.
     /// </returns>
     List<T> TraerTodo();
+}
+```
+
+### `IEmpresaSqlRepository<T>`
+
+```csharp
+/// <inheritdoc cref="IEmpresaRepository{T}" />
+public interface IEmpresaSqlRepository<T> : IEmpresaRepository<T> where T : class, new()
+{
+    /// <summary>
+    ///     Busca una empresa por su nombre.
+    /// </summary>
+    /// <param name="nombreEmpresa">
+    ///     Nombre de la empresa a buscar.
+    /// </param>
+    /// <param name="cancellationToken">
+    ///     Token de cancelación.
+    /// </param>
+    /// <returns>
+    ///     Una empresa, o <see langword="null" /> si no existe una empresa con el nombre proporcionado.
+    /// </returns>
+    Task<T?> BuscarPorNombreAsync(string nombreEmpresa, CancellationToken cancellationToken);
+
+    /// <summary>
+    ///     Busca todas las empresas.
+    /// </summary>
+    /// <param name="cancellationToken">
+    ///     Token de cancelación.
+    /// </param>
+    /// <returns>
+    ///     Lista de empresas.
+    /// </returns>
+    Task<List<T>> TraerTodoAsync(CancellationToken cancellationToken);
 }
 ```
 
