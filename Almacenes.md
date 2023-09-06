@@ -196,10 +196,11 @@ Los repositorios disponibles para SDK son:
 El repositorio `AlmacenSdkRepository<T>` utiliza reflection para buscar los valores de la propiedades del tipo `T` en el modelo de SQL `admAlmacenes` por lo que debes asegurarte que las propiedades del tipo `T` tengan el mismo nombre que las columnas de la tabla `admAlmacenes` en la base de datos. El proyecto ya incluye un tipo `AlmacenDto` que cumple con este requisito.
 
 Los repositorios disponibles para SQL son:
-* `AlmacenSqlRepository` - Implementa `IAlmacenRepository<admAlmacenes>`
-* `AlmacenSqlRepository<T>` - Implementa `IAlmacenRepository<T>`
+* `AlmacenSqlRepository<T>` - Implementa `IAlmacenSqlRepository<T>`. `IAlmacenSqlRepository<T>` hereda de `IAlmacenRepository<T>` y define las versiones asincronas de los metodos para beneficiarse del uso de Entity Framework Core.
 
 El repositorio `AlmacenSqlRepository<T>` utiliza AutoMapper para proyectar el modelo de SQL `admAlmacenes` al tipo del parametro `T` por lo debes crear una configuracion de mapeo con AutoMapper para que funcione. El proyecto ya incluye una configuracion de mapeo para el tipo `AlmacenDto`.
+
+### `IAlmacenRepository<T>`
 
 ```csharp
 /// <summary>
@@ -237,6 +238,51 @@ public interface IAlmacenRepository<T> where T : class, new()
     ///     Lista de almacenes.
     /// </returns>
     List<T> TraerTodo();
+}
+```
+
+### `IAlmacenSqlRepository<T>`
+
+```csharp
+/// <inheritdoc cref="IAlmacenRepository{T}" />
+public interface IAlmacenSqlRepository<T> : IAlmacenRepository<T> where T : class, new()
+{
+    /// <summary>
+    ///     Busca un almacén por código.
+    /// </summary>
+    /// <param name="codigoAlmacen">Código del almacén a buscar.</param>
+    /// <param name="cancellationToken">
+    ///     Token de cancelación.
+    /// </param>
+    /// <returns>
+    ///     Un almacén, o <see langword="null" /> si no existe un almacén con el código proporcionado.
+    /// </returns>
+    Task<T?> BuscarPorCodigoAsync(string codigoAlmacen, CancellationToken cancellationToken);
+
+    /// <summary>
+    ///     Busca un almacén por id.
+    /// </summary>
+    /// <param name="idAlmacen">
+    ///     Id del almacén a buscar.
+    /// </param>
+    /// <param name="cancellationToken">
+    ///     Token de cancelación.
+    /// </param>
+    /// <returns>
+    ///     Un almacén, o <see langword="null" /> si no existe un almacén con el id proporcionado.
+    /// </returns>
+    Task<T?> BuscarPorIdAsync(int idAlmacen, CancellationToken cancellationToken);
+
+    /// <summary>
+    ///     Busca todos los almacenes.
+    /// </summary>
+    /// <param name="cancellationToken">
+    ///     Token de cancelación.
+    /// </param>
+    /// <returns>
+    ///     Lista de almacenes.
+    /// </returns>
+    Task<List<T>> TraerTodoAsync(CancellationToken cancellationToken);
 }
 ```
 
