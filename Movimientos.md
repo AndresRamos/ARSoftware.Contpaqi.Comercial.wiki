@@ -466,10 +466,11 @@ Los repositorios disponibles para SDK son:
 El repositorio `MovimientoSdkRepository<T>` utiliza reflection para buscar los valores de la propiedades del tipo `T` en el modelo de SQL `admMovimientos` por lo que debes asegurarte que las propiedades del tipo `T` tengan el mismo nombre que las columnas de la tabla `admMovimientos` en la base de datos. El proyecto ya incluye un tipo `MovimientoDto` que cumple con este requisito.
 
 Los repositorios disponibles para SQL son:
-* `MovimientoSqlRepository` - Implementa `IMovimientoRepository<admMovimientos>`
-* `MovimientoSqlRepository<T>` - Implementa `IMovimientoRepository<T>`.
+* `MovimientoSqlRepository<T>` - Implementa `IMovimientoSqlRepository<T>`. `IMovimientoSqlRepository<T>` hereda de `IMovimientoRepository<T>` y define las versiones asincronas de los metodos para beneficiarse del uso de Entity Framework Core.
 
 El repositorio `MovimientoSqlRepository<T>` utiliza AutoMapper para proyectar el modelo de SQL `admMovimientos` al tipo del parametro `T` por lo debes crear una configuracion de mapeo con AutoMapper para que funcione. El proyecto ya incluye una configuracion de mapeo para el tipo `MovimientoDto`.
+
+### `IMovimientoRepository<T>`
 
 ```csharp
 public interface IMovimientoRepository<T> where T : class, new()
@@ -503,6 +504,53 @@ public interface IMovimientoRepository<T> where T : class, new()
     ///     Lista de movimientos.
     /// </returns>
     List<T> TraerTodo();
+}
+```
+
+### `IMovimientoSqlRepository<T>`
+
+```csharp
+/// <inheritdoc cref="IMovimientoRepository{T}" />
+public interface IMovimientoSqlRepository<T> : IMovimientoRepository<T> where T : class, new()
+{
+    /// <summary>
+    ///     Busca un movimiento por id.
+    /// </summary>
+    /// <param name="idMovimiento">
+    ///     Id del movimiento a buscar.
+    /// </param>
+    /// <param name="cancellationToken">
+    ///     Token de cancelación.
+    /// </param>
+    /// <returns>
+    ///     Un movimiento, o <see langword="null" /> si no existe un movimiento con el id proporcionado.
+    /// </returns>
+    Task<T?> BuscarPorIdAsync(int idMovimiento, CancellationToken cancellationToken);
+
+    /// <summary>
+    ///     Busca movimientos por id de documento.
+    /// </summary>
+    /// <param name="idDocumento">
+    ///     Id de documento de los movimientos a buscar.
+    /// </param>
+    /// <param name="cancellationToken">
+    ///     Token de cancelación.
+    /// </param>
+    /// <returns>
+    ///     Lista de movimientos.
+    /// </returns>
+    Task<List<T>> TraerPorDocumentoIdAsync(int idDocumento, CancellationToken cancellationToken);
+
+    /// <summary>
+    ///     Busca todos los movimientos.
+    /// </summary>
+    /// <param name="cancellationToken">
+    ///     Token de cancelación.
+    /// </param>
+    /// <returns>
+    ///     Lista de movimientos.
+    /// </returns>
+    Task<List<T>> TraerTodoAsync(CancellationToken cancellationToken);
 }
 ```
 

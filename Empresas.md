@@ -53,6 +53,7 @@ Los repositorios disponibles para SQL son:
 El repositorio `EmpresaSqlRepository<T>` utiliza AutoMapper para proyectar el modelo de SQL `Empresas` al tipo del parametro `T` por lo que debes crear una configuracion de mapeo con AutoMapper para que funcione. El poyecto ya incluye una configuracion de mapeo para `EmpresaDto`.
 
 ### `IEmpresaRepository<T>`
+
 ```csharp
 /// <summary>
 ///     Interfaz de repositorio que define métodos para consultar empresas.
