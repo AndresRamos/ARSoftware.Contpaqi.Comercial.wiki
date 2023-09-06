@@ -273,10 +273,11 @@ Los repositorios disponibles para SDK son:
 El repositorio `ConceptoDocumentoSdkRepository<T>` utiliza reflection para buscar los valores de la propiedades del tipo `T` en el modelo de SQL `admConceptos` por lo que debes asegurarte que las propiedades del tipo `T` tengan el mismo nombre que las columnas de la tabla `admConceptos` en la base de datos. El proyecto ya incluye un tipo `ConceptoDocumentoDto` que cumple con este requisito.
 
 Los repositorios disponibles para SQL son:
-* `ConceptoDocumentoSqlRepository` - Implementa `IConceptoDocumentoRepository<admConceptos>`
-* `ConceptoDocumentoSqlRepository<T>` - Implementa `IConceptoDocumentoRepository<T>`.
+* `ConceptoDocumentoSqlRepository<T>` - Implementa `IConceptoDocumentoSqlRepository<T>`. `IConceptoDocumentoSqlRepository<T>` hereda de `IConceptoDocumentoRepository<T>` y define las versiones asincronas de los metodos para beneficiarse del uso de Entity Framework Core.
 
 El repositorio `ConceptoDocumentoSqlRepository<T>` utiliza AutoMapper para proyectar el modelo de SQL `admConceptos` al tipo del parametro `T` por lo debes crear una configuracion de mapeo con AutoMapper para que funcione. El proyecto ya incluye una configuracion de mapeo para el tipo `ConceptoDocumentoDto`.
+
+### `IConceptoDocumentoRepository<T>`
 
 ```csharp
 /// <summary>
@@ -328,6 +329,68 @@ public interface IConceptoDocumentoRepository<T> where T : class, new()
     ///     Lista de conceptos de documento.
     /// </returns>
     List<T> TraerTodo();
+}
+```
+
+### `IConceptoDocumentoSqlRepository<T>`
+
+```csharp
+/// <inheritdoc cref="IConceptoDocumentoRepository{T}" />
+public interface IConceptoDocumentoSqlRepository<T> : IConceptoDocumentoRepository<T> where T : class, new()
+{
+    /// <summary>
+    ///     Busca un concepto de documento por código.
+    /// </summary>
+    /// <param name="codigoConcepto">
+    ///     Código del concepto de documento a buscar.
+    /// </param>
+    /// <param name="cancellationToken">
+    ///     Token de cancelación.
+    /// </param>
+    /// <returns>
+    ///     Un concepto de documento, o <see langword="null" /> si no existe un concepto de documento con el código
+    ///     proporcionado.
+    /// </returns>
+    Task<T?> BuscarPorCodigoAsync(string codigoConcepto, CancellationToken cancellationToken);
+
+    /// <summary>
+    ///     Busca un concepto de documento por id.
+    /// </summary>
+    /// <param name="idConcepto">
+    ///     Id del concepto de documento a buscar.
+    /// </param>
+    /// <param name="cancellationToken">
+    ///     Token de cancelación.
+    /// </param>
+    /// <returns>
+    ///     Un concepto de documento, o <see langword="null" /> si no existe un concepto de documento con el id proporcionado.
+    /// </returns>
+    Task<T?> BuscarPorIdAsync(int idConcepto, CancellationToken cancellationToken);
+
+    /// <summary>
+    ///     Busca conceptos de documento por documento modelo.
+    /// </summary>
+    /// <param name="idDocumentoModelo">
+    ///     Id del documento modelo de los conceptos de documento a buscar.
+    /// </param>
+    /// <param name="cancellationToken">
+    ///     Token de cancelación.
+    /// </param>
+    /// <returns>
+    ///     Lista de conceptos de documento.
+    /// </returns>
+    Task<List<T>> TraerPorDocumentoModeloIdAsync(int idDocumentoModelo, CancellationToken cancellationToken);
+
+    /// <summary>
+    ///     Busca todos los conceptos de documento.
+    /// </summary>
+    /// <param name="cancellationToken">
+    ///     Token de cancelación.
+    /// </param>
+    /// <returns>
+    ///     Lista de conceptos de documento.
+    /// </returns>
+    Task<List<T>> TraerTodoAsync(CancellationToken cancellationToken);
 }
 ```
 
