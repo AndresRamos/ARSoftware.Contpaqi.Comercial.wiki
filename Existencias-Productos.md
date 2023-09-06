@@ -121,6 +121,7 @@ public interface IExistenciasSqlRepository : IExistenciasRepository
 public class BuscarExistenciasConRepositorio
 {
     private readonly IExistenciasRepository _existenciasRepository;
+    // private readonly IExistenciasSqlRepository _existenciasRepository;
     private readonly ILogger<BuscarExistenciasConRepositorio> _logger;
 
     public BuscarExistenciasConRepositorio(IExistenciasRepository existenciasRepository, ILogger<BuscarExistenciasConRepositorio> logger)
@@ -131,7 +132,7 @@ public class BuscarExistenciasConRepositorio
 }
 ```
 
-## BuscaExistencias
+## Busca Existencias
 
 ```csharp
 public void BuscaExistencias()
@@ -146,7 +147,7 @@ public void BuscaExistencias()
 }
 ```
 
-## BuscaExistenciasConCaracteristicas
+## Busca Existencias Con Caracteristicas
 
 ```csharp
 public void BuscaExistenciasConCaracteristicas()
@@ -166,15 +167,14 @@ public void BuscaExistenciasConCaracteristicas()
 }
 ```
 
-## BuscaExistenciasConCapas
+## Busca Existencias Con Capas
 
 ```csharp
 public void BuscaExistenciasConCapas()
 {
     var codigoProducto = "PUEBAPEDIM";
     var codigoAlmacen = "PRUEBA";
-    //var pedimento = "11 11 1111 1111111";
-    var pedimento = "18 53 3892 8000827";
+    var pedimento = "11 11 1111 1111111";
     var lote = "";
 
     double existencias = _existenciasRepository.BuscaExistenciasConCapas(codigoProducto, codigoAlmacen, pedimento, lote);
