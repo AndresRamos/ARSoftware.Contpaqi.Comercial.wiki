@@ -212,13 +212,14 @@ El proyecto incluye repositorios que implementan la interfaz `IAgenteRepository<
 Los repositorios disponibles para SDK son:
 * `AgenteSdkRepository<T>` - Implementa `IAgenteRepository<T>`.
 
-El repositorio `AgenteSdkRepository<T>` utiliza reflection para buscar los valores de la propiedades del tipo `T` en el modelo de SQL `admAgentes` por lo que debes asegurarte que las propiedades del tipo `T` tengan el mismo nombre que las columnas de la tabla `admAgentes` en la base de datos. El proyecto ya incluye un tipo `AgenteDto` que cumple con este requisito.
+El repositorio `AgenteSdkRepository<T>` utiliza reflection para buscar los valores de la propiedades del tipo `T` en el modelo de SQL `admAgentes` por lo que debes asegurarte que las propiedades del tipo `T` tengan el mismo nombre que las columnas de la tabla `admAgentes` en la base de datos. El proyecto ya incluye el tipo `AgenteDto` que cumple con este requisito.
 
 Los repositorios disponibles para SQL son:
-* `AgenteSqlRepository` - Implementa `IAgenteRepository<admAgentes>`
-* `AgenteSqlRepository<T>` - Implementa `IAgenteRepository<T>`.
+* `AgenteSqlRepository<T>` - Implementa `IAgenteSqlRepository<T>`. `IAgenteSqlRepository` hereda de `IAgenteRepository<T>` y define las versiones asincronas de los metodos para beneficiarse del uso de Entity Framework Core.
 
 El repositorio `AgenteSqlRepository<T>` utiliza AutoMapper para proyectar el modelo de SQL `admAgentes` al tipo del parametro `T` por lo debes crear una configuracion de mapeo con AutoMapper para que funcione. El proyecto ya incluye una configuracion de mapeo para el tipo `AgenteDto`.
+
+### `IAgenteRepository<T>`
 
 ```csharp
 /// <summary>
@@ -269,6 +270,67 @@ public interface IAgenteRepository<T> where T : class, new()
     ///     Lista de agentes.
     /// </returns>
     List<T> TraerTodo();
+}
+```
+
+### `IAgenteSqlRepository<T>`
+
+```csharp
+/// <inheritdoc cref="IAgenteRepository{T}" />
+public interface IAgenteSqlRepository<T> : IAgenteRepository<T> where T : class, new()
+{
+    /// <summary>
+    ///     Busca un agente por código.
+    /// </summary>
+    /// <param name="codigoAgente">
+    ///     Código del agente a buscar.
+    /// </param>
+    /// <param name="cancellationToken">
+    ///     Token de cancelación.
+    /// </param>
+    /// <returns>
+    ///     Un agente, o <see langword="null" /> si no existe un agente con el código proporcionado.
+    /// </returns>
+    Task<T?> BuscarPorCodigoAsync(string codigoAgente, CancellationToken cancellationToken);
+
+    /// <summary>
+    ///     Busca un agente por id.
+    /// </summary>
+    /// <param name="idAgente">
+    ///     Id del agente a buscar.
+    /// </param>
+    /// <param name="cancellationToken">
+    ///     Token de cancelación.
+    /// </param>
+    /// <returns>
+    ///     Un agente, o <see langword="null" /> si no existe un agente con el id proporcionado.
+    /// </returns>
+    Task<T?> BuscarPorIdAsync(int idAgente, CancellationToken cancellationToken);
+
+    /// <summary>
+    ///     Busca todos los agentes de un tipo.
+    /// </summary>
+    /// <param name="tipoAgente">
+    ///     Tipo de los agentes a buscar.
+    /// </param>
+    /// <param name="cancellationToken">
+    ///     Token de cancelación.
+    /// </param>
+    /// <returns>
+    ///     Lista de agentes.
+    /// </returns>
+    Task<List<T>> TraerPorTipoAsync(TipoAgente tipoAgente, CancellationToken cancellationToken);
+
+    /// <summary>
+    ///     Busca todos los agentes.
+    /// </summary>
+    /// <param name="cancellationToken">
+    ///     Token de cancelación.
+    /// </param>
+    /// <returns>
+    ///     Lista de agentes.
+    /// </returns>
+    Task<List<T>> TraerTodoAsync(CancellationToken cancellationToken);
 }
 ```
 
