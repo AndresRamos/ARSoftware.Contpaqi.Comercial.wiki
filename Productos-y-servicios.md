@@ -335,7 +335,9 @@ public class EliminarProducto
 }
 ```
 
-# Repositorios
+# Consultas
+
+## Repositorios
 
 El proyecto incluye repositorios que implementan la interfaz `IProductoRepository<T>` que proporciona metodos que puedes utilizar para consultar el catalogo de productos.
 
@@ -345,10 +347,11 @@ Los repositorios disponibles para SDK son:
 El repositorio `ProductoSdkRepository<T>` utiliza reflection para buscar los valores de la propiedades del tipo `T` en el modelo de SQL `admProductos` por lo que debes asegurarte que las propiedades del tipo `T` tengan el mismo nombre que las columnas de la tabla `admProductos` en la base de datos. El proyecto ya incluye un tipo `ProductoDto` que cumple con este requisito.
 
 Los repositorios disponibles para SQL son:
-* `ProductoSqlRepository` - Implementa `IProductoRepository<admProductos>`
-* `ProductoSqlRepository<T>` - Implementa `IProductoRepository<T>`.
+* `ProductoSqlRepository<T>` - Implementa `IProductoSqlRepository<T>`. `IProductoSqlRepository<T>` hereda de `IProductoRepository<T>` y define las versiones asincronas de los metodos para beneficiarse del uso de Entity Framework Core.
 
 El repositorio `ProductoSqlRepository<T>` utiliza AutoMapper para proyectar el modelo de SQL `admProductos` al tipo del parametro `T` por lo debes crear una configuracion de mapeo con AutoMapper para que funcione. El proyecto ya incluye una configuracion de mapeo para el tipo `ProductoDto`.
+
+### `IProductoRepository<T>`
 
 ```csharp
 public interface IProductoRepository<T> where T : class, new()
@@ -396,6 +399,66 @@ public interface IProductoRepository<T> where T : class, new()
 }
 ```
 
+### `IProductoSqlRepository<T>`
+
+```csharp
+/// <inheritdoc cref="IProductoRepository{T}" />
+public interface IProductoSqlRepository<T> : IProductoRepository<T> where T : class, new()
+{
+    /// <summary>
+    ///     Busca un producto por código.
+    /// </summary>
+    /// <param name="codigoProducto">
+    ///     Código del producto a buscar.
+    /// </param>
+    /// <param name="cancellationToken">
+    ///     Token de cancelación.
+    /// </param>
+    /// <returns>
+    ///     Un producto, o <see langword="null" /> si no existe un producto con el código proporcionado.
+    /// </returns>
+    Task<T?> BuscarPorCodigoAsync(string codigoProducto, CancellationToken cancellationToken);
+
+    /// <summary>
+    ///     Busca un producto por id.
+    /// </summary>
+    /// <param name="idProducto">
+    ///     Id del producto a buscar.
+    /// </param>
+    /// <param name="cancellationToken">
+    ///     Token de cancelación.
+    /// </param>
+    /// <returns>
+    ///     Un producto, o <see langword="null" /> si no existe un producto con el id proporcionado.
+    /// </returns>
+    Task<T?> BuscarPorIdAsync(int idProducto, CancellationToken cancellationToken);
+
+    /// <summary>
+    ///     Busca productos por tipo.
+    /// </summary>
+    /// <param name="tipoProducto">
+    ///     Tipo de los producto a buscar.
+    /// </param>
+    /// <param name="cancellationToken">
+    ///     Token de cancelación.
+    /// </param>
+    /// <returns>
+    ///     Lista de productos.
+    /// </returns>
+    Task<List<T>> TraerPorTipoAsync(TipoProducto tipoProducto, CancellationToken cancellationToken);
+
+    /// <summary>
+    ///     Busca todos los productos.
+    /// </summary>
+    /// <param name="cancellationToken">
+    ///     Token de cancelación.
+    /// </param>
+    /// <returns>
+    ///     Lista de productos.
+    /// </returns>
+    Task<List<T>> TraerTodoAsync(CancellationToken cancellationToken);
+}
+```
 
 ## Dependency Injection
 
