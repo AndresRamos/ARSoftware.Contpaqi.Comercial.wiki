@@ -10,5 +10,6 @@ Bienvenidos al wiki de ARSoftware.Contpaqi.Comercial!
 * [Conceptos De Documento](Conceptos-Documento)
 * [Clientes Y Proveedores](Clientes-y-proveedores)
 * [Documentos](Documentos)
+* [Existencias Productos](Existencias-Productos)
 * [Movimientos](Movimientos)
 * [Productos Y Servicios](Productos-y-servicios)
